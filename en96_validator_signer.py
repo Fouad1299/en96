@@ -1,4 +1,4 @@
-
+﻿
 """
 EN96 Ice Bear Kingdom
 Classic Stellar -> BNB Smart Chain
@@ -12,7 +12,7 @@ import time
 from decimal import Decimal, InvalidOperation
 
 from en96_stellar_verifier import verify_deposit
-from en96_bnb_bridge_reader import read_bridge_status
+from en96_bnb_bridge_reader import read_bridge_status, read_contract, read_bool
 
 
 CHAIN_ID = 56
@@ -471,6 +471,29 @@ def prepare_verified_deposit(
                 "Validator epoch mismatch"
             )
 
+    block = hex(bridge_state["block_number"])
+
+    arguments = (
+        tx_hash[2:]
+        + format(operation_index, "064x")
+    )
+
+    deposit_id = read_contract(
+        "depositIdOf(bytes32,uint32)",
+        arguments,
+        block,
+    )
+
+    deposit_id_hex = format(deposit_id, "064x")
+
+    if read_bool(
+        "usedDeposits(bytes32)",
+        deposit_id_hex,
+        block,
+    ):
+        raise ValueError("Deposit already minted")
+
+
     projected_outstanding = (
         bridge_state["outstanding_units"]
         + amount_units
@@ -524,7 +547,8 @@ def prepare_verified_deposit(
         "deadline": deadline,
         "typed_data": typed_data,
         "custody_lock_proven": False,
-        "replay_check_completed": False,
+        "replay_check_completed": True,
+        "deposit_id": "0x" + deposit_id_hex,
         "reserve_coverage_verified": False,
         "signing_enabled": SIGNING_ENABLED,
         "minting_enabled": MINTING_ENABLED,
@@ -597,3 +621,4 @@ if __name__ == "__main__":
         )
 
         raise SystemExit(1)
+
