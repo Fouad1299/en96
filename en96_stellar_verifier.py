@@ -39,7 +39,7 @@ EXPECTED_ISSUER = (
 BNB_CHAIN_ID = 56
 
 BNB_BRIDGE_ADDRESS = (
-    "0x376edf142106274fe7db370475aa761f1ec0bc21"
+    "0x63f268dc8f543dbc293063cbff2840dca8beb687"
 )
 
 STELLAR_ADDRESS = re.compile(
@@ -61,7 +61,7 @@ QUANTUM = Decimal("0.0000001")
 DECIMALS = 7
 UNIT_MULTIPLIER = 10 ** DECIMALS
 
-MEMO_PREFIX = b"EN96-BNB-V01"
+MEMO_PREFIX = b"EN96-BNB-V04"
 
 MAX_OPERATIONS = 1000
 
@@ -181,13 +181,13 @@ def verify_config():
             "Invalid classic Stellar reserve address"
         )
 
-    if ISSUER == VAULT:
+    if VAULT != "GCLZAUUMJHXSEGO5KQEIX5IMEVW3766CRG5TFR4PPUKTR5JUYXJDFM4O":
         raise StellarVerificationError(
-            "Issuer and reserve must be different"
+            "Unexpected Stellar reserve address"
         )
 
     configured_bridge = os.getenv(
-        "EN96_BNB_BRIDGE_ADDRESS", ""
+        "EN96_BNB_BRIDGE_V4_ADDRESS", ""
     ).strip().lower()
 
     if configured_bridge != BNB_BRIDGE_ADDRESS:

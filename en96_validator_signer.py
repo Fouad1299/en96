@@ -1,8 +1,8 @@
-﻿
+
 """
 EN96 Ice Bear Kingdom
 Classic Stellar -> BNB Smart Chain
-Validator preparation V3
+Validator preparation V4
 NO SOROBAN - SAFE MODE
 """
 
@@ -12,16 +12,16 @@ import time
 from decimal import Decimal, InvalidOperation
 
 from en96_stellar_verifier import verify_deposit
-from en96_bnb_bridge_reader import read_bridge_status, read_contract, read_bool
+from en96_bnb_bridge_v4_reader import read_bridge_status, read_contract, read_bool
 
 
 CHAIN_ID = 56
 
-DOMAIN_NAME = "EN96BridgeV3"
+DOMAIN_NAME = "EN96BridgeV4"
 DOMAIN_VERSION = "1"
 
 BRIDGE_ADDRESS = (
-    "0x376edf142106274fe7db370475aa761f1ec0bc21"
+    "0x63f268dc8f543dbc293063cbff2840dca8beb687"
 )
 
 EXPECTED_ISSUER = (
