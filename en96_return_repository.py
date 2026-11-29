@@ -166,7 +166,7 @@ def register_verified_return(
             "amount_units": verified[
                 "amount_units"
             ],
-            "status": "pending",
+
         }
 
         (
