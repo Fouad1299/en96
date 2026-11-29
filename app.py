@@ -1553,7 +1553,21 @@ def en96_reserve_proof():
         }), 503
 
 
+def check_bridge_database():
+    try:
+        from en96_return_repository import get_client
+
+        get_client().table(
+            "en96_bridge_returns"
+        ).select("id").limit(1).execute()
+
+        log.info("EN96 BRIDGE DATABASE: CONNECTED")
+
+    except Exception:
+        log.error("EN96 BRIDGE DATABASE: CONNECTION FAILED")
+
 if __name__ == "__main__":
+    check_bridge_database()
     from en96_reserve_monitor import run_monitor
 
     threading.Thread(
