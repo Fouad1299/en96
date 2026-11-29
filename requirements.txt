@@ -1,5 +1,8 @@
+
 pyTelegramBotAPI
 Flask
 supabase
 eth-account
 stellar-sdk
+eth-abi
+eth-utils
