@@ -349,6 +349,8 @@ def prepare_verified_deposit(
     stellar_tx_hash,
     operation_index,
     validator_epoch=None,
+    *,
+    deadline,
 ):
 
     tx_hash = validate_transaction_hash(
@@ -504,9 +506,13 @@ def prepare_verified_deposit(
             "Bridge outstanding limit exceeded"
         )
 
-    deadline = (
-        int(time.time())
-        + SIGNATURE_VALIDITY_SECONDS
+    now = int(time.time())
+
+    deadline = require_integer(
+        deadline,
+        "deadline",
+        now + 1,
+        now + SIGNATURE_VALIDITY_SECONDS,
     )
 
     typed_data = prepare_deposit_typed_data(
