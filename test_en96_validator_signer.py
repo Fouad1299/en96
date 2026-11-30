@@ -14,7 +14,7 @@ from en96_validator_signer import (
 )
 
 
-BRIDGE = "0x" + "11" * 20
+BRIDGE = "0x61d5b6af457f2b2f869ef8ace11ec60554f5d1e4"
 RECIPIENT = "0x" + "22" * 20
 TX_HASH = "0x" + "ab" * 32
 
@@ -94,7 +94,7 @@ class TestEN96ValidatorSigner(unittest.TestCase):
 
         self.assertEqual(
             data["domain"]["name"],
-            "EN96BridgeV3",
+            "EN96BridgeV4",
         )
         self.assertEqual(
             data["domain"]["version"],
@@ -200,7 +200,7 @@ class TestEN96ValidatorSigner(unittest.TestCase):
                 ],
                 [
                     domain_typehash,
-                    keccak(text="EN96BridgeV3"),
+                    keccak(text="EN96BridgeV4"),
                     keccak(text="1"),
                     56,
                     BRIDGE,
