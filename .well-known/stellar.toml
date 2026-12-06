@@ -1,4 +1,3 @@
-
 VERSION = "2.0.0"
 
 [DOCUMENTATION]
@@ -12,4 +11,4 @@ issuer = "GCUGIICUGBFC3KBPIFYAMPNA7OVJHGY277TNYTZUSG7EVVUCVACH3OGB"
 name = "EN96 Ice Bear"
 desc = "EN96 is a Stellar digital asset used for virtual mining, tap-to-earn, and community rewards. Virtual mining is not real blockchain mining."
 display_decimals = 7
-image = "https://raw.githubusercontent.com/Fouad1299/en96/main/assets/a_crisp_high_resolution_photoreal_cgi_style_clos.png"
+image = "https://raw.githubusercontent.com/Fouad1299/en96/main/assets/en96-logo-512.png"
