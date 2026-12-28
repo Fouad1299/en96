@@ -8,7 +8,7 @@
 <meta name="description" content="EN96 Ice Bear Kingdom official Royal WebApp. Virtual mining, community rewards and wallet information. Contact: contact@en96.top">
 <title>EN96 Ice Bear Kingdom | Royal Wallet</title>
 <link rel="icon" href="./assets/en96-icon-32.svg" type="image/svg+xml">
-<script async src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -377,16 +377,11 @@ to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) 
 const BOT="https://t.me/EN96_IceDragon_2026_Bot";
 const API_BASE="https://en96.onrender.com";
 const COIN_IMAGE="./assets/en96-bear-face.webp";
-let tg=window.Telegram&&window.Telegram.WebApp;
+const tg=window.Telegram&&window.Telegram.WebApp;
 
-function initializeTelegram(){
- tg=window.Telegram&&window.Telegram.WebApp||tg;
- if(tg){
-  try{tg.ready();tg.expand()}catch(e){}
- }
+if(tg){
+ try{tg.ready();tg.expand()}catch(e){}
 }
-initializeTelegram();
-window.addEventListener("load",initializeTelegram,{once:true});
 
 const $=id=>document.getElementById(id);
 
@@ -642,7 +637,8 @@ function tapBear(event){
  const x=event.clientX-rect.left;
  const y=event.clientY-rect.top;
 
- for(let i=0;i<3;i++){
+ const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ for(let i=0;!reduceMotion&&i<3;i++){
   const mini=document.createElement("img");
   mini.src=COIN_IMAGE;
   mini.alt="";
@@ -654,6 +650,7 @@ function tapBear(event){
   mini.style.setProperty("--rot",((Math.random()-.5)*360)+"deg");
   coinArea.appendChild(mini);
   mini.addEventListener("animationend",()=>mini.remove(),{once:true});
+  setTimeout(()=>mini.remove(),1200);
  }
  if(tg&&tg.HapticFeedback&&taps%3===0){
   try{tg.HapticFeedback.impactOccurred("light")}catch(e){}
