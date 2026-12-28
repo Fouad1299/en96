@@ -6,16 +6,29 @@
 <meta name="theme-color" content="#210909">
 <meta name="en96-build" content="20261115-royal-bnb-v4-contact">
 <meta name="description" content="EN96 Ice Bear Kingdom official Royal WebApp. Virtual mining, community rewards and wallet information. Contact: contact@en96.top">
-<title>EN96 Ice Bear Kingdom | Royal Wallet</title>
+<meta property="og:title" content="EN96 Ice Bear Kingdom | Official App">
+<meta property="og:description" content="Virtual mining, community rewards and official project information.">
+<meta property="og:type" content="website">
+<title>EN96 Ice Bear Kingdom | Official App</title>
+<link rel="icon" href="./assets/en96-icon-32.svg" type="image/svg+xml">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#160605;color:#fff;font-family:Arial,Tahoma,sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:#160605;color:#fff;font-family:Arial,Tahoma,sans-serif;-webkit-text-size-adjust:100%}
 button,input,select,a{font:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.6;cursor:wait}
-.app{max-width:520px;min-height:100dvh;margin:auto;padding-bottom:105px;background:radial-gradient(ellipse at 50% 40%,#f88136,#a52d22 50%,transparent 75%),linear-gradient(#160607,#43110e,#c7472d)}
+.skip-link{position:absolute;left:12px;top:-100px;z-index:10000;padding:10px 14px;border-radius:10px;background:#fff0a4;color:#4f2300;font-weight:900;text-decoration:none}
+.skip-link:focus{top:12px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+ outline:3px solid #fff0a4;outline-offset:3px;
+}
+.info,.en96-wallet-close{min-width:44px;min-height:44px}
+.nav button{min-height:48px}
+.stat strong,.status-cell strong,.wallet-tile strong{overflow-wrap:anywhere}
+.app{max-width:520px;min-height:100dvh;margin:auto;padding-bottom:calc(105px + env(safe-area-inset-bottom,0px));background:radial-gradient(ellipse at 50% 40%,#f88136,#a52d22 50%,transparent 75%),linear-gradient(#160607,#43110e,#c7472d)}
 header{padding:18px 10px;background:#1b0909;border-bottom:1px solid #98612c;text-align:center}
 header strong{color:#ffe090;font-size:18px}
 header small{display:block;margin-top:5px;color:#e8c8b7;font-size:11px}
@@ -108,28 +121,75 @@ to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) 
 .official-contact h2{margin:0 0 8px;color:#ffe09c;font-size:18px}
 .official-contact p{margin:6px 0;color:#ffe5d6;font-size:13px}
 .official-contact a{color:#ffe08a;overflow-wrap:anywhere;direction:ltr;display:inline-block}
+
+@media(max-width:360px){
+ .top{gap:6px;padding-inline:10px}
+ .top .gold{min-width:0;padding-inline:8px;overflow-wrap:anywhere}
+ .stats{gap:8px;padding-inline:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .status-grid,.wallet-secondary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .card,.mining-status,.wallet-balance,.wallet-secondary{margin-inline:10px}
+ .social-row{flex-wrap:wrap}
+ h1{font-size:28px}
+ .coin-area{width:min(78vw,330px);margin:18px auto}
+ .wallet-links{grid-template-columns:1fr}
+ .nav{padding-inline:2px}
+ .nav button{font-size:10px}
+ .nav b{font-size:21px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .royal-intro video{object-fit:cover}
+ .intro-actions{bottom:12px}
+ .intro-actions button{max-width:420px;padding:10px}
+ .en96-wallet-sheet{max-height:92dvh}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .coin.pressed{transform:none}
+ .mini-coin{display:none}
+ *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+/* Official project introduction and optional welcome media. */
+.intro-actions .intro-about{pointer-events:auto;display:inline-block;max-width:370px;padding:10px 16px;color:#fff0c5;background:#080808e8;border:1px solid #f6d782;border-radius:12px;text-align:center;text-decoration:none;line-height:1.5}
+.intro-actions .intro-about:focus-visible{outline-offset:4px}
+.project-summary{margin:16px;padding:16px;border:1px solid #d8a24e;border-radius:18px;background:#301311;color:#ffe5d6}
+.project-summary h2{font-size:19px;margin:0 0 8px;color:#ffe09c}
+.project-summary p{margin:8px 0;line-height:1.7;font-size:14px}
+.project-summary .project-links{display:flex;gap:8px;flex-wrap:wrap}
+.project-links a{flex:1 1 140px;display:grid;place-items:center;min-height:44px;padding:9px;border:1px solid #c89c56;border-radius:10px;color:#ffe09c;text-decoration:none;text-align:center}
+.project-links a:hover{background:#542214}
+@media(max-height:560px) and (orientation:landscape){.intro-actions{gap:5px}.intro-message{padding:6px}.intro-actions .intro-about{padding:5px 10px}}
 </style>
 </head>
 <body>
 
+<a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+
 <div id="royalIntro" class="royal-intro">
- <video id="royalIntroVideo" playsinline webkit-playsinline preload="auto" poster="./en96-welcome.jpg">
-  <source id="introSource" src="./gemini_generated_video_598bb512.mp4" type="video/mp4">
- </video>
+ <video id="royalIntroVideo" playsinline webkit-playsinline preload="none" poster="./en96-welcome%20.jpg" data-src="./gemini_generated_video_598bb512.mp4" aria-label="فيديو ترحيبي لمملكة EN96"></video>
  <div class="intro-actions">
-  <div id="introMessage" class="intro-message">👑 مرحبًا بك في مملكة EN96. اضغط لتشغيل فيديو الدب الملكي بالصوت.</div>
-  <button id="introPlay" type="button">🔊 تشغيل فيديو الدب بالصوت</button>
-  <button id="introEnter" type="button" hidden>⛏️ الدخول إلى التعدين</button>
+  <div id="introMessage" class="intro-message" role="status" lang="ar" dir="rtl">👑 مرحبًا بك في EN96 Ice Bear Kingdom. يمكنك الدخول مباشرة أو مشاهدة الفيديو الترحيبي.</div>
+  <button id="introEnter" type="button">⛏️ الدخول إلى التطبيق</button>
+  <button id="introPlay" type="button">🔊 مشاهدة الفيديو بالصوت</button>
+  <a class="intro-about" href="./about.html" target="_blank" rel="noopener noreferrer">حول المشروع · About EN96</a>
  </div>
 </div>
 
-<main class="app">
+<main id="main-content" class="app" tabindex="-1">
 <header>
  <strong>👑 EN96 Mining | Ice Bear Kingdom</strong>
  <small>Telegram WebApp</small>
 </header>
 
 <section id="home" class="page active">
+ <section class="project-summary" aria-labelledby="project-summary-title" lang="ar" dir="rtl">
+  <h2 id="project-summary-title">مملكة EN96 — الموقع الرسمي</h2>
+  <p>مشروع أصول رقمية ومكافآت مجتمعية عبر Telegram. التعدين هنا محاكاة للمكافآت وليس تعدينًا على شبكة البلوكشين.</p>
+  <p>جسر Stellar وBNB قيد التطوير؛ تخضع المكافآت والسحوبات لقواعد المشروع وتوافر الخدمات.</p>
+  <div class="project-links">
+   <a href="./about.html" target="_blank" rel="noopener noreferrer">حول المشروع · About</a>
+   <a href="https://t.me/EN96_IceDragon_2026_Bot" target="_blank" rel="noopener noreferrer">بوت EN96 الرسمي</a>
+  </div>
+ </section>
  <div class="top">
   <button class="gold" onclick="invest()">🪙 Invest</button>
   <button class="info" onclick="showInfo()">ⓘ</button>
@@ -152,7 +212,7 @@ to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) 
  <div id="coinArea" class="coin-area">
   <div class="halo"></div>
   <button id="coin" class="coin" onclick="tapBear(event)" aria-label="انقر على عملة EN96">
-   <img id="bearImage" src="https://raw.githubusercontent.com/Fouad1299/en96/main/assets/a_crisp_high_resolution_photoreal_cgi_style_clos.png" alt="EN96 Royal Bear" onerror="this.style.display='none';document.getElementById('fallback').style.display='block'">
+   <img id="bearImage" src="./assets/en96-bear-face.webp" alt="دب EN96 الملكي" width="370" height="370" onerror="this.style.display='none';document.getElementById('fallback').style.display='block'">
    <span id="fallback" style="display:none;font-size:75px">🐻👑</span>
   </button>
  </div>
@@ -164,7 +224,7 @@ to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) 
  <button class="gold start" onclick="startMining()">⛏️ بدء تشغيل التعدين</button>
  <div class="mining-status">
   <div class="status-heading">⛏️ تقدم تعدين EN96</div>
-  <div id="miningState" class="state">⏳ جارٍ التحقق من الاتصال</div>
+  <div id="miningState" class="state" role="status" aria-live="polite">⏳ جارٍ التحقق من الاتصال</div>
   <div class="status-grid">
    <div class="status-cell"><small>💎 المكافأة التقديرية</small><strong id="earned">— EN96</strong></div>
    <div class="status-cell"><small>⏱️ الوقت المنقضي</small><strong id="elapsed">--:--:--</strong></div>
@@ -292,12 +352,12 @@ to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) 
  <p style="text-align:center;color:#ffe3a0;font-size:11px">EN96 Royal · BNB Wallet v4 · 2026-11-14</p>
 </section>
 
-<nav class="nav">
- <button id="nav-home" class="active" onclick="showPage('home')"><b>🏠</b><span>Home</span></button>
- <button id="nav-earn" onclick="showPage('earn')"><b>🎁</b><span>Earn</span></button>
- <button id="nav-events" onclick="showPage('events')"><b>🏆</b><span>Events</span></button>
- <button id="nav-invite" onclick="showPage('invite')"><b>👥</b><span>Invite</span></button>
- <button id="nav-wallet" onclick="showPage('wallet')"><b>💳</b><span>Wallet</span></button>
+<nav class="nav" aria-label="التنقل الرئيسي">
+ <button id="nav-home" class="active" type="button" aria-controls="home" aria-current="page" onclick="showPage('home')"><b aria-hidden="true">🏠</b><span>Home</span></button>
+ <button id="nav-earn" type="button" aria-controls="earn" onclick="showPage('earn')"><b aria-hidden="true">🎁</b><span>Earn</span></button>
+ <button id="nav-events" type="button" aria-controls="events" onclick="showPage('events')"><b aria-hidden="true">🏆</b><span>Events</span></button>
+ <button id="nav-invite" type="button" aria-controls="invite" onclick="showPage('invite')"><b aria-hidden="true">👥</b><span>Invite</span></button>
+ <button id="nav-wallet" type="button" aria-controls="wallet" onclick="showPage('wallet')"><b aria-hidden="true">💳</b><span>Wallet</span></button>
 </nav>
 
 <!-- OFFICIAL PROJECT CONTACT -->
@@ -311,7 +371,7 @@ to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) 
 
 <!-- BNB WALLET MODAL -->
 <div id="en96WalletOverlay" class="en96-wallet-overlay" onclick="walletOverlayClick(event)">
- <div class="en96-wallet-sheet" role="dialog" aria-modal="true" aria-label="Connect BNB Wallet">
+ <div class="en96-wallet-sheet" role="dialog" aria-modal="true" aria-labelledby="bnbModalTitle" aria-describedby="bnbModalSubtitle">
   <button class="en96-wallet-close" type="button" onclick="closeBNBWalletModal()" aria-label="Close">×</button>
   <h2 id="bnbModalTitle">Connect your wallet</h2>
   <p id="bnbModalSubtitle">اختر محفظتك المتوافقة مع BNB Smart Chain</p>
@@ -337,7 +397,7 @@ to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) 
 
 const BOT="https://t.me/EN96_IceDragon_2026_Bot";
 const API_BASE="https://en96.onrender.com";
-const COIN_IMAGE="https://raw.githubusercontent.com/Fouad1299/en96/main/assets/a_crisp_high_resolution_photoreal_cgi_style_clos.png";
+const COIN_IMAGE="./assets/en96-bear-face.webp";
 const tg=window.Telegram&&window.Telegram.WebApp;
 
 if(tg){
@@ -350,7 +410,6 @@ const $=id=>document.getElementById(id);
 (function(){
  const overlay=$("royalIntro");
  const video=$("royalIntroVideo");
- const source=$("introSource");
  const play=$("introPlay");
  const enter=$("introEnter");
  const message=$("introMessage");
@@ -361,11 +420,17 @@ const $=id=>document.getElementById(id);
   if(finished)return;
   finished=true;
   video.pause();
+  if(video.hasAttribute("src")){
+   video.removeAttribute("src");
+   video.load();
+  }
   overlay.hidden=true;
   showPage("home");
+  $("main-content").focus({preventScroll:true});
   window.scrollTo(0,0);
  }
  function showPlay(){
+  if(finished)return;
   play.hidden=false;
   message.hidden=false;
   message.textContent="🔊 اضغط لتشغيل فيديو الدب بالصوت، ثم تدخل التعدين تلقائيًا.";
@@ -376,9 +441,11 @@ const $=id=>document.getElementById(id);
   video.volume=1;
   message.textContent="⏳ جارٍ تشغيل الفيديو...";
   try{
+   if(!video.hasAttribute("src"))video.src=video.dataset.src;
    const attempt=video.play();
    if(attempt&&typeof attempt.then==="function"){
     attempt.then(()=>{
+     if(finished)return;
      play.hidden=true;
      message.hidden=true;
     }).catch(showPlay);
@@ -386,9 +453,10 @@ const $=id=>document.getElementById(id);
   }catch(e){showPlay()}
  }
  function videoFailed(){
+  if(finished||!video.hasAttribute("src"))return;
   if(!fallbackUsed){
    fallbackUsed=true;
-   source.src="https://raw.githubusercontent.com/Fouad1299/en96/main/gemini_generated_video_598bb512.mp4";
+   video.src="https://raw.githubusercontent.com/Fouad1299/en96/main/gemini_generated_video_598bb512.mp4";
    video.load();
    showPlay();
    return;
@@ -408,20 +476,28 @@ const $=id=>document.getElementById(id);
  video.addEventListener("click",()=>{
   if(video.paused)startVideo();
  });
- setTimeout(()=>{
-  if(!finished&&video.paused&&!video.error)showPlay();
- },4000);
- startVideo();
+ // Media is loaded only after an explicit visitor action.
 })();
 
 /* NAVIGATION */
 function showPage(page){
- document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
+ document.querySelectorAll(".page").forEach(el=>{
+  el.classList.remove("active");
+  el.hidden=true;
+ });
  document.querySelectorAll(".nav button").forEach(el=>el.classList.remove("active"));
  const current=$(page);
  const nav=$("nav-"+page);
- if(current)current.classList.add("active");
- if(nav)nav.classList.add("active");
+ document.querySelectorAll(".nav button").forEach(el=>el.removeAttribute("aria-current"));
+ if(current){
+  current.classList.add("active");
+  current.hidden=false;
+  current.removeAttribute("aria-hidden");
+ }
+ if(nav){
+  nav.classList.add("active");
+  nav.setAttribute("aria-current","page");
+ }
  window.scrollTo(0,0);
  if(page==="wallet")loadRoyalWallet();
  if(page==="home")checkMining();
@@ -587,7 +663,8 @@ function tapBear(event){
  const x=event.clientX-rect.left;
  const y=event.clientY-rect.top;
 
- for(let i=0;i<3;i++){
+ const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ for(let i=0;!reduceMotion&&i<3;i++){
   const mini=document.createElement("img");
   mini.src=COIN_IMAGE;
   mini.alt="";
@@ -599,6 +676,7 @@ function tapBear(event){
   mini.style.setProperty("--rot",((Math.random()-.5)*360)+"deg");
   coinArea.appendChild(mini);
   mini.addEventListener("animationend",()=>mini.remove(),{once:true});
+  setTimeout(()=>mini.remove(),1200);
  }
  if(tg&&tg.HapticFeedback&&taps%3===0){
   try{tg.HapticFeedback.impactOccurred("light")}catch(e){}
@@ -797,6 +875,8 @@ const en96Translations={
 function setEN96Language(lang){
  const t=en96Translations[lang]||en96Translations.ar;
  $("en96Language").value=lang;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=(lang==="ar"?"rtl":"ltr");
  ["home","earn","events","invite","wallet"].forEach((id,i)=>{
   const label=document.querySelector("#nav-"+id+" span");
   if(label)label.textContent=t.nav[i];
@@ -829,12 +909,21 @@ try{
  setEN96Language("ar");
 }
 
+let bnbModalReturnFocus=null;
+
 function openBNBWalletModal(){
+ bnbModalReturnFocus=document.activeElement;
  bnbOverlay.classList.add("open");
  bnbModalStatus.textContent="";
+ const closeButton=bnbOverlay.querySelector(".en96-wallet-close");
+ if(closeButton)closeButton.focus();
 }
 function closeBNBWalletModal(){
  bnbOverlay.classList.remove("open");
+ if(bnbModalReturnFocus&&typeof bnbModalReturnFocus.focus==="function"){
+  bnbModalReturnFocus.focus();
+ }
+ bnbModalReturnFocus=null;
 }
 function walletOverlayClick(event){
  if(event.target===bnbOverlay)closeBNBWalletModal();
@@ -947,7 +1036,22 @@ function showTelegramWalletInfo(){
   "لا تشارك المفتاح السري أو عبارة الاسترداد.";
 }
 document.addEventListener("keydown",event=>{
- if(event.key==="Escape")closeBNBWalletModal();
+ if(!bnbOverlay.classList.contains("open"))return;
+ if(event.key==="Escape"){
+  closeBNBWalletModal();
+  return;
+ }
+ if(event.key==="Tab"){
+  const focusable=[...bnbOverlay.querySelectorAll("button:not([disabled]),a[href],input:not([disabled]),select:not([disabled])")];
+  if(!focusable.length)return;
+  const first=focusable[0];
+  const last=focusable[focusable.length-1];
+  if(event.shiftKey&&document.activeElement===first){
+   event.preventDefault();last.focus();
+  }else if(!event.shiftKey&&document.activeElement===last){
+   event.preventDefault();first.focus();
+  }
+ }
 });
 </script>
 </body>
