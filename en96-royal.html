@@ -108,6 +108,23 @@ to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) 
 .official-contact h2{margin:0 0 8px;color:#ffe09c;font-size:18px}
 .official-contact p{margin:6px 0;color:#ffe5d6;font-size:13px}
 .official-contact a{color:#ffe08a;overflow-wrap:anywhere;direction:ltr;display:inline-block}
+
+/* Mobile usability and keyboard focus; no application behavior changes. */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+ outline:3px solid #fff0a4;outline-offset:3px;
+}
+.info,.en96-wallet-close{min-width:44px;min-height:44px}
+.nav button{min-height:48px}
+.app{padding-bottom:calc(105px + env(safe-area-inset-bottom,0px))}
+.stat strong,.status-cell strong,.wallet-tile strong{overflow-wrap:anywhere}
+@media(max-width:360px){
+ .top{gap:6px;padding-inline:10px}
+ .top .gold{min-width:0;padding-inline:8px;overflow-wrap:anywhere}
+ .stats{gap:8px;padding-inline:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .status-grid,.wallet-secondary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .card,.mining-status,.wallet-balance,.wallet-secondary{margin-inline:10px}
+ .social-row{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
