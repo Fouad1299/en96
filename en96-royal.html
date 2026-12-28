@@ -6,7 +6,10 @@
 <meta name="theme-color" content="#210909">
 <meta name="en96-build" content="20261115-royal-bnb-v4-contact">
 <meta name="description" content="EN96 Ice Bear Kingdom official Royal WebApp. Virtual mining, community rewards and wallet information. Contact: contact@en96.top">
-<title>EN96 Ice Bear Kingdom | Royal Wallet</title>
+<meta property="og:title" content="EN96 Ice Bear Kingdom | Official App">
+<meta property="og:description" content="Virtual mining, community rewards and official project information.">
+<meta property="og:type" content="website">
+<title>EN96 Ice Bear Kingdom | Official App</title>
 <link rel="icon" href="./assets/en96-icon-32.svg" type="image/svg+xml">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -145,6 +148,16 @@ to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) 
  .mini-coin{display:none}
  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+/* Official project introduction and optional welcome media. */
+.intro-actions .intro-about{pointer-events:auto;display:inline-block;max-width:370px;padding:10px 16px;color:#fff0c5;background:#080808e8;border:1px solid #f6d782;border-radius:12px;text-align:center;text-decoration:none;line-height:1.5}
+.intro-actions .intro-about:focus-visible{outline-offset:4px}
+.project-summary{margin:16px;padding:16px;border:1px solid #d8a24e;border-radius:18px;background:#301311;color:#ffe5d6}
+.project-summary h2{font-size:19px;margin:0 0 8px;color:#ffe09c}
+.project-summary p{margin:8px 0;line-height:1.7;font-size:14px}
+.project-summary .project-links{display:flex;gap:8px;flex-wrap:wrap}
+.project-links a{flex:1 1 140px;display:grid;place-items:center;min-height:44px;padding:9px;border:1px solid #c89c56;border-radius:10px;color:#ffe09c;text-decoration:none;text-align:center}
+.project-links a:hover{background:#542214}
+@media(max-height:560px) and (orientation:landscape){.intro-actions{gap:5px}.intro-message{padding:6px}.intro-actions .intro-about{padding:5px 10px}}
 </style>
 </head>
 <body>
@@ -152,13 +165,12 @@ to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) 
 <a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
 
 <div id="royalIntro" class="royal-intro">
- <video id="royalIntroVideo" playsinline webkit-playsinline preload="metadata" poster="./en96-welcome%20.jpg" aria-label="فيديو ترحيبي لمملكة EN96">
-  <source id="introSource" src="./gemini_generated_video_598bb512.mp4" type="video/mp4">
- </video>
+ <video id="royalIntroVideo" playsinline webkit-playsinline preload="none" poster="./en96-welcome%20.jpg" data-src="./gemini_generated_video_598bb512.mp4" aria-label="فيديو ترحيبي لمملكة EN96"></video>
  <div class="intro-actions">
-  <div id="introMessage" class="intro-message">👑 مرحبًا بك في مملكة EN96. اضغط لتشغيل فيديو الدب الملكي بالصوت.</div>
-  <button id="introPlay" type="button">🔊 تشغيل فيديو الدب بالصوت</button>
-  <button id="introEnter" type="button" hidden>⛏️ الدخول إلى التعدين</button>
+  <div id="introMessage" class="intro-message" role="status" lang="ar" dir="rtl">👑 مرحبًا بك في EN96 Ice Bear Kingdom. يمكنك الدخول مباشرة أو مشاهدة الفيديو الترحيبي.</div>
+  <button id="introEnter" type="button">⛏️ الدخول إلى التطبيق</button>
+  <button id="introPlay" type="button">🔊 مشاهدة الفيديو بالصوت</button>
+  <a class="intro-about" href="./about.html" target="_blank" rel="noopener noreferrer">حول المشروع · About EN96</a>
  </div>
 </div>
 
@@ -169,6 +181,15 @@ to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) 
 </header>
 
 <section id="home" class="page active">
+ <section class="project-summary" aria-labelledby="project-summary-title" lang="ar" dir="rtl">
+  <h2 id="project-summary-title">مملكة EN96 — الموقع الرسمي</h2>
+  <p>مشروع أصول رقمية ومكافآت مجتمعية عبر Telegram. التعدين هنا محاكاة للمكافآت وليس تعدينًا على شبكة البلوكشين.</p>
+  <p>جسر Stellar وBNB قيد التطوير؛ تخضع المكافآت والسحوبات لقواعد المشروع وتوافر الخدمات.</p>
+  <div class="project-links">
+   <a href="./about.html" target="_blank" rel="noopener noreferrer">حول المشروع · About</a>
+   <a href="https://t.me/EN96_IceDragon_2026_Bot" target="_blank" rel="noopener noreferrer">بوت EN96 الرسمي</a>
+  </div>
+ </section>
  <div class="top">
   <button class="gold" onclick="invest()">🪙 Invest</button>
   <button class="info" onclick="showInfo()">ⓘ</button>
@@ -389,7 +410,6 @@ const $=id=>document.getElementById(id);
 (function(){
  const overlay=$("royalIntro");
  const video=$("royalIntroVideo");
- const source=$("introSource");
  const play=$("introPlay");
  const enter=$("introEnter");
  const message=$("introMessage");
@@ -400,11 +420,17 @@ const $=id=>document.getElementById(id);
   if(finished)return;
   finished=true;
   video.pause();
+  if(video.hasAttribute("src")){
+   video.removeAttribute("src");
+   video.load();
+  }
   overlay.hidden=true;
   showPage("home");
+  $("main-content").focus({preventScroll:true});
   window.scrollTo(0,0);
  }
  function showPlay(){
+  if(finished)return;
   play.hidden=false;
   message.hidden=false;
   message.textContent="🔊 اضغط لتشغيل فيديو الدب بالصوت، ثم تدخل التعدين تلقائيًا.";
@@ -415,9 +441,11 @@ const $=id=>document.getElementById(id);
   video.volume=1;
   message.textContent="⏳ جارٍ تشغيل الفيديو...";
   try{
+   if(!video.hasAttribute("src"))video.src=video.dataset.src;
    const attempt=video.play();
    if(attempt&&typeof attempt.then==="function"){
     attempt.then(()=>{
+     if(finished)return;
      play.hidden=true;
      message.hidden=true;
     }).catch(showPlay);
@@ -425,9 +453,10 @@ const $=id=>document.getElementById(id);
   }catch(e){showPlay()}
  }
  function videoFailed(){
+  if(finished||!video.hasAttribute("src"))return;
   if(!fallbackUsed){
    fallbackUsed=true;
-   source.src="https://raw.githubusercontent.com/Fouad1299/en96/main/gemini_generated_video_598bb512.mp4";
+   video.src="https://raw.githubusercontent.com/Fouad1299/en96/main/gemini_generated_video_598bb512.mp4";
    video.load();
    showPlay();
    return;
@@ -447,10 +476,7 @@ const $=id=>document.getElementById(id);
  video.addEventListener("click",()=>{
   if(video.paused)startVideo();
  });
- setTimeout(()=>{
-  if(!finished&&video.paused&&!video.error)showPlay();
- },4000);
- startVideo();
+ // Media is loaded only after an explicit visitor action.
 })();
 
 /* NAVIGATION */

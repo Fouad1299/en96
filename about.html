@@ -7,6 +7,12 @@
 
 <meta name="description" content="EN96 Ice Bear Kingdom official project information, Stellar and BNB token details, virtual mining and community rewards.">
 
+<meta name="theme-color" content="#060b16">
+<meta property="og:title" content="EN96 Ice Bear Kingdom | Official Project">
+<meta property="og:description" content="Official project information, virtual mining, community rewards and token documentation.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://en96.top/about.html">
+<link rel="icon" href="./assets/en96-icon-32.svg" type="image/svg+xml">
 <title>EN96 Ice Bear Kingdom | Official Project</title>
 
 <style>
@@ -157,6 +163,19 @@ button.active {
     max-width: 100%;
   }
 }
+/* Public information page: fast, responsive and keyboard-friendly. */
+a:focus-visible,button:focus-visible{outline:3px solid #f4cd79;outline-offset:4px}
+header button{min-height:44px}
+.public-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+.public-actions a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:1px solid #d5a94f;border-radius:10px;color:#f4cd79;font-weight:bold;text-decoration:none}
+.public-actions a:first-child{color:#10151d;background:#f4cd79}
+.public-actions a:hover{text-decoration:underline}
+.public-index{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 18px}
+.public-index a{padding:8px 12px;min-height:44px;display:flex;align-items:center;border:1px solid #526379;border-radius:9px;text-decoration:none}
+.public-index a:hover{text-decoration:underline}
+.project-status{border-inline-start:4px solid #d5a94f;padding:10px 14px;background:#0b1422;color:#f4cd79}
+section[id]{scroll-margin-top:16px}
+@media(max-width:360px){.public-actions a{width:100%}.public-index a{flex:1 1 120px;justify-content:center}}
 </style>
 </head>
 
@@ -196,11 +215,24 @@ button.active {
   </button>
 </div>
 
+<div class="public-actions">
+  <a href="./en96-royal.html" data-i18n="openApp">Open EN96 App</a>
+  <a href="https://t.me/EN96_IceDragon_2026_Bot" data-i18n="openBot">Official Telegram Bot</a>
+</div>
+
 </header>
 
 <main>
 
-<section>
+<nav class="public-index" aria-label="Project sections" data-nav-label="true">
+  <a href="#overview" data-i18n="aboutTitle">About EN96</a>
+  <a href="#token" data-i18n="tokenTitle">Token Information</a>
+  <a href="#features" data-i18n="featuresTitle">Project Features</a>
+  <a href="#contact" data-i18n="contactTitle">Official Project Contact</a>
+  <a href="#documentation" data-i18n="documentationNav">Documentation</a>
+</nav>
+
+<section id="overview">
   <h2 data-i18n="aboutTitle">
     About EN96
   </h2>
@@ -211,9 +243,10 @@ button.active {
     virtual-mining experience. Virtual mining is a
     reward simulation, not blockchain proof-of-work mining.
   </p>
+  <p class="project-status" data-i18n="projectStatus">Project in development. Bridge availability has not been announced. Rewards are not guaranteed returns.</p>
 </section>
 
-<section>
+<section id="token">
   <h2 data-i18n="tokenTitle">
     Token Information
   </h2>
@@ -275,7 +308,7 @@ button.active {
   </p>
 </section>
 
-<section>
+<section id="features">
   <h2 data-i18n="featuresTitle">
     Project Features
   </h2>
@@ -407,7 +440,7 @@ button.active {
 
   <p>
     <a
-      href="https://fouad1299.github.io/en96/en96-royal.html"
+      href="./en96-royal.html"
       target="_blank"
       rel="noopener noreferrer"
       data-i18n="royalLink"
@@ -417,7 +450,7 @@ button.active {
   </p>
 </section>
 
-<section>
+<section id="documentation">
   <h2 data-i18n="documentationTitle">
     Documentation and Risk Notice
   </h2>
@@ -458,6 +491,11 @@ const translations = {
 
     subtitle:
       "Digital Asset • Virtual Mining • Community Rewards",
+
+    openApp: "Open EN96 App",
+    openBot: "Official Telegram Bot",
+    documentationNav: "Documentation",
+    projectStatus: "Project in development. Bridge availability has not been announced. Rewards are not guaranteed returns.",
 
     aboutTitle: "About EN96",
 
@@ -539,6 +577,11 @@ const translations = {
 
     subtitle:
       "الأصول الرقمية • التعدين الافتراضي • مكافآت المجتمع",
+
+    openApp: "فتح تطبيق EN96",
+    openBot: "بوت تيليغرام الرسمي",
+    documentationNav: "الوثائق",
+    projectStatus: "المشروع قيد التطوير. لم يتم الإعلان عن تشغيل الجسر بعد. المكافآت ليست عوائد مضمونة.",
 
     aboutTitle: "حول مشروع EN96",
 
@@ -657,6 +700,10 @@ function changeLanguage(language) {
   document.getElementById("englishBtn").setAttribute(
     "aria-pressed",
     String(lang === "en")
+  );
+
+  document.querySelector("[data-nav-label]").setAttribute(
+    "aria-label", lang === "ar" ? "أقسام المشروع" : "Project sections"
   );
 
   document.title =
