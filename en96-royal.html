@@ -7,15 +7,25 @@
 <meta name="en96-build" content="20261115-royal-bnb-v4-contact">
 <meta name="description" content="EN96 Ice Bear Kingdom official Royal WebApp. Virtual mining, community rewards and wallet information. Contact: contact@en96.top">
 <title>EN96 Ice Bear Kingdom | Royal Wallet</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="icon" href="./assets/en96-icon-32.svg" type="image/svg+xml">
+<script async src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#160605;color:#fff;font-family:Arial,Tahoma,sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:#160605;color:#fff;font-family:Arial,Tahoma,sans-serif;-webkit-text-size-adjust:100%}
 button,input,select,a{font:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.6;cursor:wait}
-.app{max-width:520px;min-height:100dvh;margin:auto;padding-bottom:105px;background:radial-gradient(ellipse at 50% 40%,#f88136,#a52d22 50%,transparent 75%),linear-gradient(#160607,#43110e,#c7472d)}
+.skip-link{position:absolute;left:12px;top:-100px;z-index:10000;padding:10px 14px;border-radius:10px;background:#fff0a4;color:#4f2300;font-weight:900;text-decoration:none}
+.skip-link:focus{top:12px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+ outline:3px solid #fff0a4;outline-offset:3px;
+}
+.info,.en96-wallet-close{min-width:44px;min-height:44px}
+.nav button{min-height:48px}
+.stat strong,.status-cell strong,.wallet-tile strong{overflow-wrap:anywhere}
+.app{max-width:520px;min-height:100dvh;margin:auto;padding-bottom:calc(105px + env(safe-area-inset-bottom,0px));background:radial-gradient(ellipse at 50% 40%,#f88136,#a52d22 50%,transparent 75%),linear-gradient(#160607,#43110e,#c7472d)}
 header{padding:18px 10px;background:#1b0909;border-bottom:1px solid #98612c;text-align:center}
 header strong{color:#ffe090;font-size:18px}
 header small{display:block;margin-top:5px;color:#e8c8b7;font-size:11px}
@@ -109,14 +119,6 @@ to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) 
 .official-contact p{margin:6px 0;color:#ffe5d6;font-size:13px}
 .official-contact a{color:#ffe08a;overflow-wrap:anywhere;direction:ltr;display:inline-block}
 
-/* Mobile usability and keyboard focus; no application behavior changes. */
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
- outline:3px solid #fff0a4;outline-offset:3px;
-}
-.info,.en96-wallet-close{min-width:44px;min-height:44px}
-.nav button{min-height:48px}
-.app{padding-bottom:calc(105px + env(safe-area-inset-bottom,0px))}
-.stat strong,.status-cell strong,.wallet-tile strong{overflow-wrap:anywhere}
 @media(max-width:360px){
  .top{gap:6px;padding-inline:10px}
  .top .gold{min-width:0;padding-inline:8px;overflow-wrap:anywhere}
@@ -124,13 +126,33 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
  .status-grid,.wallet-secondary{grid-template-columns:repeat(2,minmax(0,1fr))}
  .card,.mining-status,.wallet-balance,.wallet-secondary{margin-inline:10px}
  .social-row{flex-wrap:wrap}
+ h1{font-size:28px}
+ .coin-area{width:min(78vw,330px);margin:18px auto}
+ .wallet-links{grid-template-columns:1fr}
+ .nav{padding-inline:2px}
+ .nav button{font-size:10px}
+ .nav b{font-size:21px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .royal-intro video{object-fit:cover}
+ .intro-actions{bottom:12px}
+ .intro-actions button{max-width:420px;padding:10px}
+ .en96-wallet-sheet{max-height:92dvh}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .coin.pressed{transform:none}
+ .mini-coin{display:none}
+ *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 <body>
 
+<a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+
 <div id="royalIntro" class="royal-intro">
- <video id="royalIntroVideo" playsinline webkit-playsinline preload="auto" poster="./en96-welcome.jpg">
+ <video id="royalIntroVideo" playsinline webkit-playsinline preload="metadata" poster="./en96-welcome%20.jpg" aria-label="فيديو ترحيبي لمملكة EN96">
   <source id="introSource" src="./gemini_generated_video_598bb512.mp4" type="video/mp4">
  </video>
  <div class="intro-actions">
@@ -140,7 +162,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
  </div>
 </div>
 
-<main class="app">
+<main id="main-content" class="app" tabindex="-1">
 <header>
  <strong>👑 EN96 Mining | Ice Bear Kingdom</strong>
  <small>Telegram WebApp</small>
@@ -169,7 +191,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
  <div id="coinArea" class="coin-area">
   <div class="halo"></div>
   <button id="coin" class="coin" onclick="tapBear(event)" aria-label="انقر على عملة EN96">
-   <img id="bearImage" src="https://raw.githubusercontent.com/Fouad1299/en96/main/assets/a_crisp_high_resolution_photoreal_cgi_style_clos.png" alt="EN96 Royal Bear" onerror="this.style.display='none';document.getElementById('fallback').style.display='block'">
+   <img id="bearImage" src="./assets/en96-bear-face.webp" alt="دب EN96 الملكي" width="370" height="370" onerror="this.style.display='none';document.getElementById('fallback').style.display='block'">
    <span id="fallback" style="display:none;font-size:75px">🐻👑</span>
   </button>
  </div>
@@ -181,7 +203,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
  <button class="gold start" onclick="startMining()">⛏️ بدء تشغيل التعدين</button>
  <div class="mining-status">
   <div class="status-heading">⛏️ تقدم تعدين EN96</div>
-  <div id="miningState" class="state">⏳ جارٍ التحقق من الاتصال</div>
+  <div id="miningState" class="state" role="status" aria-live="polite">⏳ جارٍ التحقق من الاتصال</div>
   <div class="status-grid">
    <div class="status-cell"><small>💎 المكافأة التقديرية</small><strong id="earned">— EN96</strong></div>
    <div class="status-cell"><small>⏱️ الوقت المنقضي</small><strong id="elapsed">--:--:--</strong></div>
@@ -309,12 +331,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
  <p style="text-align:center;color:#ffe3a0;font-size:11px">EN96 Royal · BNB Wallet v4 · 2026-11-14</p>
 </section>
 
-<nav class="nav">
- <button id="nav-home" class="active" onclick="showPage('home')"><b>🏠</b><span>Home</span></button>
- <button id="nav-earn" onclick="showPage('earn')"><b>🎁</b><span>Earn</span></button>
- <button id="nav-events" onclick="showPage('events')"><b>🏆</b><span>Events</span></button>
- <button id="nav-invite" onclick="showPage('invite')"><b>👥</b><span>Invite</span></button>
- <button id="nav-wallet" onclick="showPage('wallet')"><b>💳</b><span>Wallet</span></button>
+<nav class="nav" aria-label="التنقل الرئيسي">
+ <button id="nav-home" class="active" type="button" aria-controls="home" aria-current="page" onclick="showPage('home')"><b aria-hidden="true">🏠</b><span>Home</span></button>
+ <button id="nav-earn" type="button" aria-controls="earn" onclick="showPage('earn')"><b aria-hidden="true">🎁</b><span>Earn</span></button>
+ <button id="nav-events" type="button" aria-controls="events" onclick="showPage('events')"><b aria-hidden="true">🏆</b><span>Events</span></button>
+ <button id="nav-invite" type="button" aria-controls="invite" onclick="showPage('invite')"><b aria-hidden="true">👥</b><span>Invite</span></button>
+ <button id="nav-wallet" type="button" aria-controls="wallet" onclick="showPage('wallet')"><b aria-hidden="true">💳</b><span>Wallet</span></button>
 </nav>
 
 <!-- OFFICIAL PROJECT CONTACT -->
@@ -328,7 +350,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
 
 <!-- BNB WALLET MODAL -->
 <div id="en96WalletOverlay" class="en96-wallet-overlay" onclick="walletOverlayClick(event)">
- <div class="en96-wallet-sheet" role="dialog" aria-modal="true" aria-label="Connect BNB Wallet">
+ <div class="en96-wallet-sheet" role="dialog" aria-modal="true" aria-labelledby="bnbModalTitle" aria-describedby="bnbModalSubtitle">
   <button class="en96-wallet-close" type="button" onclick="closeBNBWalletModal()" aria-label="Close">×</button>
   <h2 id="bnbModalTitle">Connect your wallet</h2>
   <p id="bnbModalSubtitle">اختر محفظتك المتوافقة مع BNB Smart Chain</p>
@@ -354,12 +376,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
 
 const BOT="https://t.me/EN96_IceDragon_2026_Bot";
 const API_BASE="https://en96.onrender.com";
-const COIN_IMAGE="https://raw.githubusercontent.com/Fouad1299/en96/main/assets/a_crisp_high_resolution_photoreal_cgi_style_clos.png";
-const tg=window.Telegram&&window.Telegram.WebApp;
+const COIN_IMAGE="./assets/en96-bear-face.webp";
+let tg=window.Telegram&&window.Telegram.WebApp;
 
-if(tg){
- try{tg.ready();tg.expand()}catch(e){}
+function initializeTelegram(){
+ tg=window.Telegram&&window.Telegram.WebApp||tg;
+ if(tg){
+  try{tg.ready();tg.expand()}catch(e){}
+ }
 }
+initializeTelegram();
+window.addEventListener("load",initializeTelegram,{once:true});
 
 const $=id=>document.getElementById(id);
 
@@ -433,12 +460,23 @@ const $=id=>document.getElementById(id);
 
 /* NAVIGATION */
 function showPage(page){
- document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
+ document.querySelectorAll(".page").forEach(el=>{
+  el.classList.remove("active");
+  el.hidden=true;
+ });
  document.querySelectorAll(".nav button").forEach(el=>el.classList.remove("active"));
  const current=$(page);
  const nav=$("nav-"+page);
- if(current)current.classList.add("active");
- if(nav)nav.classList.add("active");
+ document.querySelectorAll(".nav button").forEach(el=>el.removeAttribute("aria-current"));
+ if(current){
+  current.classList.add("active");
+  current.hidden=false;
+  current.removeAttribute("aria-hidden");
+ }
+ if(nav){
+  nav.classList.add("active");
+  nav.setAttribute("aria-current","page");
+ }
  window.scrollTo(0,0);
  if(page==="wallet")loadRoyalWallet();
  if(page==="home")checkMining();
@@ -814,6 +852,8 @@ const en96Translations={
 function setEN96Language(lang){
  const t=en96Translations[lang]||en96Translations.ar;
  $("en96Language").value=lang;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=(lang==="ar"?"rtl":"ltr");
  ["home","earn","events","invite","wallet"].forEach((id,i)=>{
   const label=document.querySelector("#nav-"+id+" span");
   if(label)label.textContent=t.nav[i];
@@ -846,12 +886,21 @@ try{
  setEN96Language("ar");
 }
 
+let bnbModalReturnFocus=null;
+
 function openBNBWalletModal(){
+ bnbModalReturnFocus=document.activeElement;
  bnbOverlay.classList.add("open");
  bnbModalStatus.textContent="";
+ const closeButton=bnbOverlay.querySelector(".en96-wallet-close");
+ if(closeButton)closeButton.focus();
 }
 function closeBNBWalletModal(){
  bnbOverlay.classList.remove("open");
+ if(bnbModalReturnFocus&&typeof bnbModalReturnFocus.focus==="function"){
+  bnbModalReturnFocus.focus();
+ }
+ bnbModalReturnFocus=null;
 }
 function walletOverlayClick(event){
  if(event.target===bnbOverlay)closeBNBWalletModal();
@@ -964,7 +1013,22 @@ function showTelegramWalletInfo(){
   "لا تشارك المفتاح السري أو عبارة الاسترداد.";
 }
 document.addEventListener("keydown",event=>{
- if(event.key==="Escape")closeBNBWalletModal();
+ if(!bnbOverlay.classList.contains("open"))return;
+ if(event.key==="Escape"){
+  closeBNBWalletModal();
+  return;
+ }
+ if(event.key==="Tab"){
+  const focusable=[...bnbOverlay.querySelectorAll("button:not([disabled]),a[href],input:not([disabled]),select:not([disabled])")];
+  if(!focusable.length)return;
+  const first=focusable[0];
+  const last=focusable[focusable.length-1];
+  if(event.shiftKey&&document.activeElement===first){
+   event.preventDefault();last.focus();
+  }else if(!event.shiftKey&&document.activeElement===last){
+   event.preventDefault();first.focus();
+  }
+ }
 });
 </script>
 </body>
