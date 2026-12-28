@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مزرعة سعيد | EN96</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4df;color:#233c25;font-family:Tahoma,Arial,sans-serif}main{max-width:850px;margin:auto;padding:16px}header{background:#244c32;color:#fff;padding:18px 20px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:clamp(24px,5vw,35px);margin:0}p{line-height:1.6}h2{font-size:19px;margin:20px 0 10px}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{flex:1;min-width:108px;background:#fffef6;border:1px solid #cedab8;border-radius:12px;padding:14px;text-align:center}.stat strong{display:block;font-size:24px;color:#31633c}.scene{background:linear-gradient(#c1e7ed 0 46%,#a2c76e 46% 100%);border:2px solid #90ad62;border-radius:20px;padding:16px;margin:18px 0}.landscape{text-align:center;font-size:clamp(26px,6vw,46px);padding:14px 0}.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.plot{background:#e8bc78;border:2px solid #8c603a;border-radius:14px;min-width:0;min-height:118px;padding:10px 3px;color:#382319;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:4px}.plot span{font-size:32px}.plot small{font-size:12px}.plot[data-phase=growing]{background:#d4dca0}.plot[data-phase=ready]{background:#fff2b7;border-color:#7c943e}.seeds{display:flex;flex-wrap:wrap;gap:8px}.seeds button{flex:1;min-height:44px;background:#fffef5;border:1px solid #95a96f;border-radius:10px;padding:10px;color:#28472b}.seeds button[aria-pressed=true]{background:#285b35;color:#fff;border-color:#285b35}.message{min-height:48px;background:#fffef5;border:1px solid #c5d0a9;border-radius:10px;padding:10px}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #0b4d84;outline-offset:2px}.notice{font-size:13px;color:#3e523b}@media(max-width:360px){main{padding:10px}.scene{padding:8px}.plots{gap:5px}.plot{min-height:104px}.plot strong{font-size:12px}} 
+</style></head><body><main>
+<header><div><small>EN96 • FARM</small><h1>مزرعة سعيد</h1></div><span>🌿</span></header>
+<p class="notice">نسخة تطوير للعبة. النقاط افتراضية محلية وليست عملات EN96 ولا تقبل السحب أو التحويل.</p>
+<div class="stats"><div class="stat">نقاط المزرعة<strong id="points">20</strong></div><div class="stat">المحاصيل المحصودة<strong id="harvested">0</strong></div></div>
+<h2>اختر البذور</h2><div id="seeds" class="seeds"></div>
+<section class="scene" aria-label="أرض المزرعة"><div class="landscape" aria-hidden="true">🌳 🏡 🌳 🐄</div><div id="plots" class="plots"></div></section>
+<p id="message" class="message" role="status">اختر بذوراً ثم اضغط قطعة أرض فارغة.</p><p id="storage" class="notice"></p>
+<noscript>يجب تفعيل JavaScript لتشغيل اللعبة.</noscript>
+</main><script>
+const crops={"wheat":{"name":"قمح","icon":"🌾","cost":2,"reward":5,"seconds":30},"carrot":{"name":"جزر","icon":"🥕","cost":3,"reward":7,"seconds":60},"corn":{"name":"ذرة","icon":"🌽","cost":5,"reward":12,"seconds":90}};
+function initial(){return {points:20,harvested:0,plots:Array.from({length:9},()=>null)}}
+function valid(s){return !!s&&Number.isSafeInteger(s.points)&&s.points>=0&&Number.isSafeInteger(s.harvested)&&s.harvested>=0&&Array.isArray(s.plots)&&s.plots.length===9&&s.plots.every(p=>p===null||(p&&Object.prototype.hasOwnProperty.call(crops,p.crop)&&Number.isSafeInteger(p.planted)&&p.planted>=0))}
+function act(s,index,crop,now){
+ if(!valid(s)||!Number.isInteger(index)||index<0||index>=9||!Number.isSafeInteger(now)||now<0)return {state:s,message:"بيانات غير صالحة"};
+ const p=s.plots[index];let n={...s,plots:s.plots.slice()};
+ if(p){const c=crops[p.crop];if(now-p.planted<c.seconds*1000)return {state:s,message:"المحصول لم ينضج بعد"};
+  if(!Number.isSafeInteger(s.points+c.reward)||!Number.isSafeInteger(s.harvested+1))return {state:s,message:"تم بلوغ حد النقاط"};
+  n.points+=c.reward;n.harvested++;n.plots[index]=null;return {state:n,message:"تم حصاد "+c.name+" وإضافة "+c.reward+" نقاط"};
+ }
+ if(!Object.prototype.hasOwnProperty.call(crops,crop))return {state:s,message:"اختر محصولاً"};
+ const c=crops[crop];if(s.points<c.cost)return {state:s,message:"نقاط غير كافية"};
+ n.points-=c.cost;n.plots[index]={crop,planted:now};return {state:n,message:"تمت زراعة "+c.name};
+}
+
+const KEY="en96-farm-local-v1";
+let state=initial(),selected="wheat",storageOK=true;
+try{const saved=localStorage.getItem(KEY);if(saved){const p=JSON.parse(saved);if(valid(p))state=p;else storageOK=false;}}catch(e){storageOK=false;}
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}catch(e){storageOK=false;}}
+function display(){
+ const now=Date.now();
+ $("points").textContent=state.points;
+ $("harvested").textContent=state.harvested;
+ $("storage").textContent=storageOK?"التقدم محلي على هذا الجهاز":"الحفظ المحلي غير متاح";
+ document.querySelectorAll("[data-crop]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.crop===selected)));
+ Array.from($("plots").children).forEach((b,i)=>{
+  const p=state.plots[i];let icon="🟫",label="ازرع هنا",detail=crops[selected].name,phase="empty";
+  if(p){const c=crops[p.crop],left=Math.max(0,Math.ceil((p.planted+c.seconds*1000-now)/1000));icon=left?"🌱":c.icon;label=left?c.name:"احصد "+c.name;detail=left?left+" ث":"+"+c.reward+" نقاط";phase=left?"growing":"ready";}
+  b.dataset.phase=phase;b.children[0].textContent=icon;b.children[1].textContent=label;b.children[2].textContent=detail;
+  b.setAttribute("aria-label","قطعة "+(i+1)+": "+label+"، "+detail);
+ });
+}
+for(const [key,c] of Object.entries(crops)){
+ const b=document.createElement("button");b.type="button";b.dataset.crop=key;b.textContent=c.icon+" "+c.name+" · "+c.cost+" نقاط";
+ b.addEventListener("click",()=>{selected=key;display();});$("seeds").appendChild(b);
+}
+for(let i=0;i<9;i++){
+ const b=document.createElement("button");b.type="button";b.className="plot";
+ for(const tag of ["span","strong","small"]){b.appendChild(document.createElement(tag));}
+ b.addEventListener("click",()=>{const result=act(state,i,selected,Date.now());if(result.state!==state){state=result.state;save();} $("message").textContent=result.message;display();});
+ $("plots").appendChild(b);
+}
+display();setInterval(display,1000);
+
+</script></body></html>
