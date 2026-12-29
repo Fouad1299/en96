@@ -149,6 +149,35 @@ async function transact(index) {
   else apply();
 }
 
+
+/* Independent procedural field art. Rendering only; no state writes. */
+function fieldStage(plot, now) {
+  if (!plot) return 0;
+  const duration = crops[plot.crop].seconds * 1000;
+  const elapsed = Math.max(0, now - plot.planted);
+  return elapsed >= duration ? 3 : elapsed < duration / 3 ? 1 : 2;
+}
+function fieldArt(kind, stage) {
+  const soil = '<path d="M21 28H116L98 74H4L4 68Z" fill="#432c1b" stroke="#302317" stroke-width="1.5"/><path d="M21 25H116L98 68H4Z" fill="#916139" stroke="#bd8d54" stroke-width="1.5"/><path d="M17 34H112M12 45H107M8 56H102" stroke="#684327" stroke-width="5" stroke-linecap="round"/><path d="M18 32H111M14 43H106M9 54H101M5 65H96" stroke="#be8951" stroke-width="1.4" opacity=".85"/><path d="M7 68H96L98 74H4Z" fill="#614023"/>';
+  const sprout = '<path d="M0 0V-11" stroke="#779b37" stroke-width="1.6"/><path d="M0-7Q-11-16-10-6Q-5-2 0-7M0-10Q10-19 11-11Q5-6 0-10" fill="#82a83e" stroke="#405a29" stroke-width=".7"/>';
+  const wheat = mature => '<path d="M0 1V-26M0-7L-8-16M0-11L7-20" stroke="' + (mature ? '#d4a84b' : '#75923d') + '" stroke-width="1.7"/>' + (mature ? '<path d="M0-13Q-8-17-6-22Q-3-24 0-19Q3-25 7-23Q9-18 0-13M0-20Q-6-24-4-29Q-1-30 0-25Q3-31 6-28Q8-25 0-20M0-26Q-4-29 0-34Q5-30 0-26" fill="#e9bb59" stroke="#a8752e" stroke-width=".6"/>' : '<path d="M0-7Q-12-9-10-18Q-4-17 0-7M0-11Q10-12 10-23Q4-20 0-11" fill="#91ab43" stroke="#536b2d" stroke-width=".6"/>');
+  const carrot = mature => (mature ? '<path d="M-5-4Q-8-1-4 5L1 12Q9 0 5-4Z" fill="#e88a38" stroke="#9f5123" stroke-width=".9"/><path d="M-4 0L2 1M-1 5L3 5" stroke="#ae5d28" stroke-width=".8"/>' : '') + '<path d="M0-2Q-11-12-8-21Q-1-16 0-2M0-3Q-2-21 2-26Q8-19 0-3M1-3Q8-22 13-18Q13-11 1-3" fill="#799d38" stroke="#365b29" stroke-width=".9"/><path d="M0-3L-7-16M0-3L2-20M0-3L10-15" stroke="#b0c760" stroke-width=".6"/>';
+  const corn = mature => '<path d="M0 1V-35" stroke="#6d8e35" stroke-width="2"/><path d="M0-6Q-17-10-14-22Q-5-19 0-6M0-12Q16-17 15-30Q6-24 0-12M0-21Q-9-25-7-34Q0-30 0-21" fill="#789c3c" stroke="#42672e" stroke-width=".8"/>' + (mature ? '<path d="M2-13Q-2-26 6-29Q15-27 10-16Z" fill="#edc34e" stroke="#8e762d" stroke-width=".9"/><path d="M4-24L11-23M3-21L10-20M4-18L9-17M7-26L6-16" stroke="#b88931" stroke-width=".7"/><path d="M1-12Q-5-24 1-27Q2-19 6-15Q13-18 14-23Q15-12 6-10Z" fill="#547e34"/>' : '');
+  let plants = "";
+  if (stage > 0 && Object.hasOwn(crops, kind)) {
+    const shape = stage === 1 ? sprout : kind === "wheat" ? wheat(stage === 3) : kind === "carrot" ? carrot(stage === 3) : corn(stage === 3);
+    for (let row = 0; row < 3; row++) {
+      for (let col = 0; col < 4; col++) {
+        const x = 32 + col * 21 - row * 5;
+        const y = 38 + row * 10;
+        const scale = (.66 + row * .12) * (stage === 2 ? .85 : 1);
+        plants += '<g transform="translate(' + x + ' ' + y + ') scale(' + scale + ')"><ellipse cx="0" cy="1" rx="5" ry="2" fill="#382819" opacity=".45"/>' + shape + '</g>';
+      }
+    }
+  }
+  return '<svg class="field-art" data-crop="' + kind + '" data-stage="' + stage + '" viewBox="0 0 120 78" aria-hidden="true">' + soil + plants + '</svg>';
+}
+
 function draw() {
   const count = Math.max(12, 10 + state.lots.length);
   while ($("plots").children.length < count) addPlot($("plots").children.length);
@@ -181,7 +210,8 @@ function draw() {
         detail = slot === state.lots.length ? points(extras.land[2]) : tr("أرض مجاورة أولاً","Adjacent lot first");
       }
     }
-    const markup = `${svg(icon)}<strong>${title}</strong><small>${detail}</small>`;
+    const visual = plot ? fieldArt(plot.crop, fieldStage(plot, now)) : icon === "empty" ? fieldArt("empty", 0) : svg(icon);
+    const markup = `${visual}<strong>${title}</strong><small>${detail}</small>`;
     if (button.dataset.render !== markup) {button.innerHTML = markup; button.dataset.render = markup;}
     button.dataset.phase = phase;
     button.setAttribute("aria-label", `${tr("قطعة","Plot")} ${index+1}: ${title} ${detail}`);
