@@ -1,0 +1,171 @@
+/* EN96 Roman Farm — presentation layer only.
+   Compatible with farm.html at a7a13023. No economy, state, or camera logic. */
+:root {
+  color-scheme: dark;
+  --roman-night: #17120d;
+  --roman-panel: #30261a;
+  --roman-gold: #c69a51;
+  --roman-bright: #f4db9a;
+  --roman-cream: #fff1cf;
+  --roman-muted: #d8c29d;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 0, #51412b 0, #211a12 47%, var(--roman-night) 100%);
+  color: var(--roman-cream);
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+}
+.roman-shell { max-width: 1680px; padding: 16px 20px 12px; }
+.game-header {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  margin: 0 0 12px;
+  border: 1px solid var(--roman-gold);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #413525, #211910);
+  box-shadow: inset 0 0 0 3px #241c12, inset 0 0 0 4px #92713e, 0 5px 15px #0007;
+}
+.game-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.game-brand img {
+  width: 56px; height: 56px; object-fit: contain;
+  background: #22180e;
+  border: 1px solid var(--roman-gold);
+  border-radius: 50%;
+  padding: 4px;
+}
+.game-brand > div { min-width: 0; }
+.game-brand .eyebrow { font-size: .72rem; letter-spacing: .07em; color: var(--roman-bright); }
+.game-brand h1 { font-size: clamp(1.25rem, 2.1vw, 2rem); line-height: 1.2; overflow-wrap: anywhere; }
+.game-header .stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  min-width: 0;
+}
+.game-header .stats span {
+  display: flex; align-items: center; justify-content: space-between; gap: 7px;
+  min-width: 0; min-height: 48px; padding: 8px 10px;
+  border: 1px solid #8d7041;
+  border-radius: 8px;
+  background: linear-gradient(#231c13, #322719);
+  box-shadow: inset 0 1px 4px #0007;
+}
+.game-header .stats b { font-size: .73rem; font-weight: 600; color: var(--roman-muted); overflow-wrap: anywhere; }
+.game-header .stats strong { font-size: 1.1rem; color: var(--roman-bright); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#language {
+  min-height: 44px; min-width: 72px;
+  padding: 8px 12px;
+  border: 1px solid #e2b86b;
+  background: linear-gradient(#863b2b, #532319);
+  color: var(--roman-cream); font-weight: 650;
+  box-shadow: inset 0 0 0 2px #4d251b;
+}
+.roman-shell .layout {
+  display: grid;
+  grid-template-columns: minmax(205px, 245px) minmax(0, 1fr);
+  grid-template-areas: "tools world";
+  direction: ltr;
+  align-items: start;
+  gap: 12px;
+}
+.roman-shell .scene { grid-area: world; }
+.roman-shell aside { grid-area: tools; }
+html[dir="rtl"] .roman-shell .scene, html[dir="rtl"] .roman-shell aside { direction: rtl; }
+.roman-shell .scene {
+  min-width: 0;
+  height: clamp(540px, 76vh, 920px);
+  min-height: 0;
+  border: 3px solid #c49a56;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px #442b14, inset 0 0 0 2px #422c16, 0 8px 24px #0007;
+}
+.roman-world {
+  background-position: center center;
+  padding: clamp(100px, 20vh, 200px) 5% 24px;
+}
+.roman-shell .plots { width: min(100%, 550px); margin-top: 0; gap: 8px; }
+.roman-shell .plot {
+  border-radius: 9px; border: 1px solid #d7af76; min-height: 82px; padding: 6px;
+  background: repeating-linear-gradient(154deg, #654526 0 7px, #795333 8px 15px);
+  box-shadow: inset 0 0 0 2px #49311d, 0 4px #49311d, 0 8px 16px #0006;
+  color: #fff2d5; text-shadow: 0 1px 2px #24150e;
+}
+.roman-shell .plot strong { font-size: .83rem; font-weight: 650; overflow-wrap: anywhere; }
+.roman-shell .plot small { font-size: .71rem; color: #ffe0ab; overflow-wrap: anywhere; }
+.roman-shell .plot[data-phase="ready"] { border-color: #ffe495; box-shadow: inset 0 0 0 2px #a76f2c, 0 0 12px #f4cf5c90; }
+.roman-shell .plot[data-phase="locked"] { background: #303d29; border-color: #a4a675; box-shadow: inset 0 0 0 2px #27321f, 0 4px #242a1b; }
+.roman-shell .camera { top: 10px; left: 10px; z-index: 2; }
+.roman-shell .camera button {
+  min-width: 44px; min-height: 44px; color: var(--roman-cream);
+  background: linear-gradient(#4a3924, #271e14);
+  border: 1px solid #d4af6c; border-radius: 7px;
+  box-shadow: 0 2px 6px #0008;
+}
+.roman-shell aside {
+  min-width: 0; padding: 12px;
+  gap: 10px;
+  background: linear-gradient(145deg, #403322, #251b12);
+  border: 1px solid #b28a4e; border-radius: 10px;
+  box-shadow: inset 0 0 0 3px #24190f, 0 5px 12px #0005;
+}
+.roman-shell aside h2 {
+  padding: 10px 6px; text-align: center; color: var(--roman-bright);
+  font-size: 1rem; border-bottom: 1px solid #9b783e;
+}
+.roman-shell .actions { grid-template-columns: 1fr; gap: 6px; }
+.roman-shell .actions button {
+  min-width: 0; min-height: 50px; padding: 7px 9px;
+  display: flex; flex-direction: row; justify-content: flex-start;
+  align-items: center; text-align: start; gap: 8px;
+  color: #f8e8bf; background: linear-gradient(#55442c, #382918);
+  border: 1px solid #9c7a46; border-radius: 7px;
+  box-shadow: inset 0 0 0 2px #302216;
+}
+.roman-shell .actions button span { min-width: 0; overflow-wrap: anywhere; }
+.roman-shell .actions button small { margin-top: 2px; color: #f4d99d; font-size: .75rem; }
+.roman-shell .actions button[aria-pressed="true"] {
+  color: #fff4d8; border-color: #ffe0a1;
+  background: linear-gradient(#9b402d, #68291e);
+  box-shadow: inset 0 0 0 2px #6a2c20, 0 0 8px #d9a34e55;
+}
+.roman-shell .metrics { min-height: 0; padding: 9px; border: 1px solid #8c6b39; border-radius: 6px; font-size: .85rem; color: var(--roman-bright); }
+.roman-shell aside details { border: 1px solid #9b783f; border-radius: 7px; overflow: hidden; }
+.roman-shell aside summary { cursor: pointer; min-height: 44px; padding: 12px 8px; background: #382919; color: var(--roman-bright); font-weight: 650; }
+.roman-shell aside details > div { padding: 0 8px 8px; }
+.roman-shell aside details p { font-size: .8rem; padding: 7px 0; border-top: 1px solid #725934; overflow-wrap: anywhere; }
+.roman-shell .message, .roman-shell .note, .roman-shell .storage { overflow-wrap: anywhere; }
+.roman-shell .note { font-size: .8rem; color: var(--roman-muted); }
+.roman-shell :is(button,summary):focus-visible { outline: 3px solid #ffe08b; outline-offset: 2px; }
+@media (max-width: 900px) {
+  .game-header { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 10px; }
+  .game-header .stats { grid-column: 1 / -1; grid-row: 2; }
+  #language { grid-column: 2; grid-row: 1; }
+  .roman-shell .layout { grid-template-columns: minmax(170px, 200px) minmax(0, 1fr); }
+  .roman-shell .actions button { padding: 5px; }
+}
+@media (max-width: 680px) {
+  .roman-shell { padding: 7px; }
+  .game-header { margin-bottom: 7px; }
+  .game-brand { gap: 7px; }
+  .game-brand img { width: 42px; height: 42px; }
+  .game-brand h1 { font-size: 1.12rem; }
+  .game-brand .eyebrow { font-size: .65rem; letter-spacing: .02em; }
+  .game-header .stats span { flex-direction: column; justify-content: center; gap: 2px; padding: 5px 4px; min-height: 52px; text-align: center; }
+  .game-header .stats b { font-size: .63rem; }
+  .game-header .stats strong { font-size: 1rem; }
+  .roman-shell .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "world" "tools"; gap: 8px; }
+  .roman-shell .scene { height: clamp(420px, 62vh, 650px); border-width: 2px; }
+  .roman-world { padding: 100px 5% 20px; }
+  .roman-shell .plots { gap: 6px; }
+  .roman-shell .plot { min-height: 70px; padding: 4px; }
+  .roman-shell .plot svg { height: 32px; }
+  .roman-shell .plot strong { font-size: .7rem; }
+  .roman-shell .plot small { font-size: .64rem; }
+  .roman-shell .actions { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .roman-shell .actions button { padding: 6px; font-size: .85rem; }
+  .roman-shell .actions svg { width: 36px; height: 34px; }
+}
