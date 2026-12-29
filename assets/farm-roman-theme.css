@@ -169,3 +169,93 @@ html[dir="rtl"] .roman-shell .scene, html[dir="rtl"] .roman-shell aside { direct
   .roman-shell .actions button { padding: 6px; font-size: .85rem; }
   .roman-shell .actions svg { width: 36px; height: 34px; }
 }
+
+
+/* Keep the landscape visible. These are interaction markers, not a second
+   opaque board. Their buttons and transaction handlers remain unchanged. */
+.roman-shell .plot {
+  min-height: 52px;
+  border-radius: 9px;
+  padding: 4px;
+  gap: 1px;
+  background: #291b10d9;
+  border: 1px solid #d9b875;
+  box-shadow: 0 2px 5px #0008;
+  text-shadow: 0 1px 2px #000;
+}
+.roman-shell .plot svg { height: 25px; width: 38px; }
+.roman-shell .plot strong { font-size: .68rem; line-height: 1.12; }
+.roman-shell .plot small { font-size: .62rem; line-height: 1.12; }
+.roman-shell .plot small:empty { display: none; }
+.roman-shell .plot[data-phase="ready"] {
+  background: #4d361de8;
+  border-color: #ffe197;
+  box-shadow: 0 0 0 2px #e5b95599, 0 2px 8px #0009;
+}
+.roman-shell .plot[data-phase="locked"] {
+  background: #273123df;
+  border-color: #e4bf78;
+  box-shadow: 0 2px 6px #0009;
+}
+.roman-shell .plot:hover, .roman-shell .plot:focus-visible {
+  border-color: #ffe4a6;
+  background: #613e21f2;
+  z-index: 1;
+}
+@media (min-width: 1100px) {
+  .roman-shell .scene {
+    --roman-map-height: clamp(540px, 76vh, 920px);
+    height: var(--roman-map-height);
+  }
+  .roman-shell .roman-world {
+    display: block;
+    padding: 0;
+    direction: ltr;
+    background-position: center center;
+  }
+  .roman-shell .plots {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-content: start;
+    width: 100%;
+    min-height: calc(var(--roman-map-height) - 6px);
+    padding: 0;
+    margin: 0;
+    gap: 7px;
+  }
+  /* The initial field markers are arranged over the foreground farmland.
+     New plots beyond the mapped area continue in the scrollable world below;
+     no gameplay or ownership cap is added. */
+  .roman-shell .plots > .plot:nth-child(-n+12) {
+    position: absolute;
+    left: var(--land-x);
+    top: calc((var(--roman-map-height) - 6px) * var(--land-y));
+    transform: translate(-50%, -50%);
+    width: clamp(58px, 8.2%, 88px);
+    min-height: 52px;
+  }
+  .roman-shell .plot:nth-child(1)  { --land-x: 20%; --land-y: .64; }
+  .roman-shell .plot:nth-child(2)  { --land-x: 30%; --land-y: .64; }
+  .roman-shell .plot:nth-child(3)  { --land-x: 40%; --land-y: .64; }
+  .roman-shell .plot:nth-child(4)  { --land-x: 20%; --land-y: .76; }
+  .roman-shell .plot:nth-child(5)  { --land-x: 30%; --land-y: .76; }
+  .roman-shell .plot:nth-child(6)  { --land-x: 40%; --land-y: .76; }
+  .roman-shell .plot:nth-child(7)  { --land-x: 20%; --land-y: .88; }
+  .roman-shell .plot:nth-child(8)  { --land-x: 30%; --land-y: .88; }
+  .roman-shell .plot:nth-child(9)  { --land-x: 40%; --land-y: .88; }
+  .roman-shell .plot:nth-child(10) { --land-x: 66%; --land-y: .82; }
+  .roman-shell .plot:nth-child(11) { --land-x: 77%; --land-y: .82; }
+  .roman-shell .plot:nth-child(12) { --land-x: 88%; --land-y: .82; }
+  .roman-shell .plots:has(> .plot:nth-child(13)) {
+    padding: calc(var(--roman-map-height) - 6px) 12px 12px;
+  }
+}
+@media (max-width: 1099px) {
+  .roman-shell .roman-world { padding: 160px 5% 18px; }
+  .roman-shell .plots { width: min(100%, 410px); gap: 6px; margin-top: 0; }
+  .roman-shell .plot { min-height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roman-shell .plot { transition: none; }
+}
