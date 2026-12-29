@@ -214,7 +214,10 @@ section[id]{scroll-margin-top:16px}
 <a class="project-docs" href="#documentation" data-i18n="readDocs">Read the project documentation</a>
 </div>
 <div class="project-art" aria-hidden="true">
-  <img src="./assets/en96-project-hero.webp" width="720" height="697" alt="" fetchpriority="high" decoding="async">
+  <img src="./assets/en96-project-hero.webp"
+       srcset="./assets/en96-project-hero-mobile.webp 384w, ./assets/en96-project-hero.webp 720w"
+       sizes="(max-width: 680px) calc(100vw - 36px), min(45vw, 520px)"
+       width="720" height="697" alt="" fetchpriority="high" decoding="async">
 </div>
 </div>
 </header>
