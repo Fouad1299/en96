@@ -11,6 +11,9 @@
 <meta property="og:title" content="EN96 Ice Bear Kingdom | Official Project">
 <meta property="og:description" content="Official project information, virtual mining, community rewards and token documentation.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://en96.top/about.html">
+<meta property="og:image" content="https://en96.top/assets/en96-bear-face.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://en96.top/about.html">
 <link rel="icon" href="./assets/en96-icon-32.svg" type="image/svg+xml">
 <title>EN96 Ice Bear Kingdom | Official Project</title>
@@ -177,17 +180,24 @@ header button{min-height:44px}
 section[id]{scroll-margin-top:16px}
 @media(max-width:360px){.public-actions a{width:100%}.public-index a{flex:1 1 120px;justify-content:center}}
 </style>
+<link rel="stylesheet" href="./assets/en96-project.css">
 </head>
 
 <body>
 
-<header>
-
-<img
-  class="logo"
-  src="assets/en96-gold-bear-compatible-32.svg"
-  alt="EN96 Ice Bear Kingdom logo"
->
+<a class="project-skip" href="#project-main" data-i18n="skip">Skip to content</a>
+<header class="project-header">
+<div class="project-top">
+  <a class="project-brand" href="./about.html" aria-label="EN96">
+    <img src="./assets/en96-icon-32.svg" width="32" height="32" alt=""><span>EN96</span>
+  </a>
+  <div class="project-language">
+    <button id="arabicBtn" type="button" lang="ar" dir="rtl" aria-pressed="false" onclick="changeLanguage('ar')">العربية</button>
+    <button id="englishBtn" type="button" lang="en" aria-pressed="true" onclick="changeLanguage('en')">English</button>
+  </div>
+</div>
+<div class="project-hero">
+<div class="project-intro">
 
 <h1 data-i18n="projectName">
   EN96 Ice Bear Kingdom
@@ -197,32 +207,19 @@ section[id]{scroll-margin-top:16px}
   Digital Asset • Virtual Mining • Community Rewards
 </p>
 
-<div>
-  <button
-    id="arabicBtn"
-    type="button"
-    onclick="changeLanguage('ar')"
-  >
-    العربية
-  </button>
-
-  <button
-    id="englishBtn"
-    type="button"
-    onclick="changeLanguage('en')"
-  >
-    English
-  </button>
-</div>
-
 <div class="public-actions">
   <a href="./en96-royal.html" data-i18n="openApp">Open EN96 App</a>
   <a href="https://t.me/EN96_IceDragon_2026_Bot" data-i18n="openBot">Official Telegram Bot</a>
 </div>
-
+<a class="project-docs" href="#documentation" data-i18n="readDocs">Read the project documentation</a>
+</div>
+<div class="project-art" aria-hidden="true">
+  <img src="./assets/en96-project-hero.webp" width="720" height="697" alt="" fetchpriority="high" decoding="async">
+</div>
+</div>
 </header>
 
-<main>
+<main id="project-main" tabindex="-1">
 
 <nav class="public-index" aria-label="Project sections" data-nav-label="true">
   <a href="#overview" data-i18n="aboutTitle">About EN96</a>
@@ -375,7 +372,7 @@ section[id]{scroll-margin-top:16px}
   <p>
     <a
       class="contact-email"
-      href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=fouadkhalouche92%40gmail.com"
+      href="mailto:fouadkhalouche92@gmail.com"
       target="_blank"
       rel="noopener noreferrer"
     >
@@ -659,7 +656,7 @@ const translations = {
   }
 };
 
-function changeLanguage(language) {
+function changeLanguage(language, updateURL = true) {
   const lang = translations[language] ? language : "en";
   const dictionary = translations[lang];
 
@@ -710,16 +707,27 @@ function changeLanguage(language) {
     lang === "ar"
       ? "مملكة الدب القطبي EN96 | الموقع الرسمي"
       : "EN96 Ice Bear Kingdom | Official Project";
+  const controls = {
+    ar: ["انتقل إلى المحتوى", "اقرأ وثائق المشروع"],
+    en: ["Skip to content", "Read the project documentation"]
+  };
+  ["skip", "readDocs"].forEach((key, index) => {
+    document.querySelector('[data-i18n="' + key + '"]').textContent = controls[lang][index];
+  });
+  const address = new URL(window.location.href);
+  address.searchParams.set("lang", lang);
+  if (updateURL && window.location.protocol !== "file:") history.replaceState(null, "", address);
 }
 
 document.addEventListener("DOMContentLoaded", function () {
   const browserLanguage =
     (navigator.language || "en").toLowerCase();
 
-  const initialLanguage =
+  const requested = new URLSearchParams(window.location.search).get("lang");
+  const initialLanguage = requested === "ar" || requested === "en" ? requested :
     browserLanguage.startsWith("ar") ? "ar" : "en";
 
-  changeLanguage(initialLanguage);
+  changeLanguage(initialLanguage, false);
 });
 </script>
 
