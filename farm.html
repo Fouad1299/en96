@@ -78,6 +78,9 @@ const countSeconds = (now,start,seconds) => Math.max(0,Math.ceil((start+seconds*
 function result(next,ar,en) { return {state:next,message:tr(ar,en)}; }
 function useTile(index, now) {
   const s = state;
+  if (!Number.isInteger(index) || index < 0 || index >= 12) {
+    return result(s,"قطعة غير صالحة.","Invalid plot.");
+  }
   if (index < 9) {
     if (extras[selected] && !s.plots[index]) return result(s,"اختر قطعة توسعة لهذا العنصر.","Choose an expansion lot for this item.");
     const click = act(s,index,selected,now);
@@ -90,7 +93,7 @@ function useTile(index, now) {
   const slot = index - 9;
   const lots = s.lots.slice();
   if (slot >= lots.length) {
-    if (slot !== lots.length || selected !== "land") return result(s,"اختر سند الأرض ثم اشترِ القطعة المجاورة.","Select a land deed and buy the next adjacent lot.");
+    if (lots.length >= 3 || slot !== lots.length || selected !== "land") return result(s,"اختر سند الأرض ثم اشترِ القطعة المجاورة.","Select a land deed and buy the next adjacent lot.");
     if (s.points < extras.land[2]) return result(s,"النقاط غير كافية.","Not enough farm points.");
     lots.push(null);
     return result({...s,lots,points:s.points-extras.land[2]},"تم شراء الأرض.","Expansion lot purchased.");
