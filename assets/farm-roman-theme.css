@@ -393,3 +393,63 @@ html[dir="rtl"] .roman-shell .scene, html[dir="rtl"] .roman-shell aside { direct
 @media (max-width: 680px) {
   .roman-shell .plots > .plot:has(> .field-art) { min-height: 62px; height: 62px; }
 }
+
+/* A continuous playable field replaces the small floating soil tiles.
+   Scenic artwork remains a backdrop; the soil and crops are live layers. */
+@media (min-width: 1100px) {
+  .roman-shell .plots::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    left: 10%;
+    top: calc((var(--roman-map-height) - 6px) * .53);
+    width: 48%;
+    height: calc((var(--roman-map-height) - 6px) * .39);
+    z-index: 0;
+    clip-path: polygon(1% 0, 82% 0, 100% 100%, 17% 100%);
+    background:
+      repeating-linear-gradient(0deg, #4e371f24 0 2px, transparent 2px 9px),
+      repeating-linear-gradient(109deg, #c79a6020 0 1px, transparent 1px 13px),
+      linear-gradient(160deg, #9d8050, #6e482b 60%, #523b25);
+  }
+  .roman-shell .plots > .plot:nth-child(-n+9):has(> .field-art) {
+    width: 11.15%;
+    height: calc((var(--roman-map-height) - 6px) * .121);
+    min-height: 0;
+    padding: 0 2px 3px;
+    z-index: 1;
+  }
+  .roman-shell .plots > .plot:nth-child(-n+9):has(> .field-art) > svg.field-art {
+    filter: drop-shadow(0 1px 1px #30200e80);
+  }
+  .roman-shell .plots > .plot:nth-child(-n+9)[data-phase="ready"] > svg.field-art {
+    filter: drop-shadow(0 0 3px #ffe1a0) drop-shadow(0 1px 1px #35230e);
+  }
+  .roman-shell .plots > .plot:nth-child(-n+9):has(> .field-art):hover,
+  .roman-shell .plots > .plot:nth-child(-n+9):has(> .field-art):focus-visible {
+    outline: 2px solid #fbe1a0;
+    background: #d8ad5033;
+    z-index: 2;
+  }
+  .roman-shell .plots > .plot:nth-child(-n+9):has(> .field-art) > strong {
+    background: #20170dda;
+  }
+  .roman-shell .plots > .plot:nth-child(n+10) { z-index: 1; }
+  .roman-shell .plots:has(> .plot:nth-child(13)) {
+    background: linear-gradient(to bottom, transparent calc(var(--roman-map-height) - 6px),
+      #566b39 calc(var(--roman-map-height) - 6px), #394c2c);
+  }
+}
+@media (max-width: 1099px) {
+  .roman-shell .plots {
+    background: linear-gradient(145deg, #81603d, #5a432d);
+    border: 2px solid #a78858;
+    border-radius: 6px;
+    padding: 8px;
+    gap: 2px;
+  }
+  .roman-shell .plots > .plot:has(> .field-art) {
+    height: 76px;
+    min-height: 76px;
+  }
+}
