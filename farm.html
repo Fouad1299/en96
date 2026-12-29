@@ -1,17 +1,23 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مزرعة سعيد | EN96</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ازرع أرضك واعتنِ بالحيوانات وطوّر مزرعتك في لعبة مزرعة سعيد.">
+<title>مزرعة سعيد | Happy Farm</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eef4df;color:#233c25;font-family:Tahoma,Arial,sans-serif}main{max-width:850px;margin:auto;padding:16px}header{background:#244c32;color:#fff;padding:18px 20px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:clamp(24px,5vw,35px);margin:0}p{line-height:1.6}h2{font-size:19px;margin:20px 0 10px}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{flex:1;min-width:108px;background:#fffef6;border:1px solid #cedab8;border-radius:12px;padding:14px;text-align:center}.stat strong{display:block;font-size:24px;color:#31633c}.scene{background:linear-gradient(#c1e7ed 0 46%,#a2c76e 46% 100%);border:2px solid #90ad62;border-radius:20px;padding:16px;margin:18px 0}.landscape{text-align:center;font-size:clamp(26px,6vw,46px);padding:14px 0}.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.plot{background:#e8bc78;border:2px solid #8c603a;border-radius:14px;min-width:0;min-height:118px;padding:10px 3px;color:#382319;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:4px}.plot span{font-size:32px}.plot small{font-size:12px}.plot[data-phase=growing]{background:#d4dca0}.plot[data-phase=ready]{background:#fff2b7;border-color:#7c943e}.seeds{display:flex;flex-wrap:wrap;gap:8px}.seeds button{flex:1;min-height:44px;background:#fffef5;border:1px solid #95a96f;border-radius:10px;padding:10px;color:#28472b}.seeds button[aria-pressed=true]{background:#285b35;color:#fff;border-color:#285b35}.message{min-height:48px;background:#fffef5;border:1px solid #c5d0a9;border-radius:10px;padding:10px}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #0b4d84;outline-offset:2px}.notice{font-size:13px;color:#3e523b}@media(max-width:360px){main{padding:10px}.scene{padding:8px}.plots{gap:5px}.plot{min-height:104px}.plot strong{font-size:12px}} 
-</style></head><body><main>
-<header><div><small>EN96 • FARM</small><h1>مزرعة سعيد</h1></div><span>🌿</span></header>
-<p class="notice">نسخة تطوير للعبة. النقاط افتراضية محلية وليست عملات EN96 ولا تقبل السحب أو التحويل.</p>
-<div class="stats"><div class="stat">نقاط المزرعة<strong id="points">20</strong></div><div class="stat">المحاصيل المحصودة<strong id="harvested">0</strong></div></div>
-<h2>اختر البذور</h2><div id="seeds" class="seeds"></div>
-<section class="scene" aria-label="أرض المزرعة"><div class="landscape" aria-hidden="true">🌳 🏡 🌳 🐄</div><div id="plots" class="plots"></div></section>
-<p id="message" class="message" role="status">اختر بذوراً ثم اضغط قطعة أرض فارغة.</p><p id="storage" class="notice"></p>
-<noscript>يجب تفعيل JavaScript لتشغيل اللعبة.</noscript>
-</main><script>
+*{box-sizing:border-box}body{margin:0;background:#113b32;color:#eff7dd;font:16px system-ui,sans-serif}main{margin:auto;max-width:1200px;padding:18px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}h1,h2,p{margin:0}h1{font-size:clamp(24px,5vw,40px)}h2{font-size:1.15rem}.eyebrow{color:#bfe080;font-size:.84rem}.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.stats span{padding:8px 14px;background:#214e42;border-radius:14px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,285px);gap:14px}.scene{position:relative;isolation:isolate;min-height:470px;display:grid;place-items:center;padding:55px 8% 30px;border-radius:23px;overflow:hidden;background:#64a151}.scene>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,510px);gap:8px;direction:ltr}.plot{min-width:0;min-height:99px;border:2px solid #ad875d;border-radius:15px;color:#fff8dc;background:repeating-linear-gradient(164deg,#765032 0 8px,#845a36 9px 15px);box-shadow:0 5px #483728,0 10px 12px #213c4240;display:grid;justify-items:center;align-content:center;gap:2px;padding:5px;line-height:1.22}.plot[data-phase=ready]{border-color:#f7de76;box-shadow:0 5px #60602f,0 0 14px #ffe88b66}.plot[data-phase=locked]{background:#375940;border-color:#82aa6e;box-shadow:0 5px #264230}.plot small{font-size:.72rem}.plot svg{height:45px;width:65px;max-width:100%;filter:drop-shadow(0 2px 2px #25170766)}aside{display:flex;flex-direction:column;gap:12px;background:#eaf3d8;color:#234637;padding:15px;border-radius:22px}.actions{display:grid;gap:7px}.actions button{text-align:start;display:flex;align-items:center;gap:8px}.actions button small{display:block}.actions svg{width:42px;height:38px;flex:none}.metrics{min-height:2.6em}.note{color:#bed9b2;font-size:.85rem;margin-top:12px}button{cursor:pointer;background:#fff8e5;color:#204439;padding:8px;border:1px solid #a9bd8f;border-radius:11px;min-height:44px;font:inherit}button[aria-pressed=true]{background:#235846;color:#fff;border-color:#235846}button:focus-visible{outline:3px solid #ffbd45;outline-offset:2px}.message{color:#f5e6a2;margin-top:11px;min-height:1.5em}.storage{color:#ffdbb1}@media(max-width:680px){main{padding:10px}.layout{grid-template-columns:1fr}.scene{min-height:350px;padding:36px 7% 18px}.plot{min-height:84px}.plot svg{height:36px}.actions{grid-template-columns:repeat(3,minmax(0,1fr))}.actions button{flex-direction:column;text-align:center;justify-content:center}.stats span{padding:6px 8px;font-size:.8rem}.plots{gap:6px}}
+</style>
+<main>
+<header><div><p class="eyebrow">HAPPY FARM</p><h1 data-text="title">مزرعة سعيد</h1></div><button id="language" type="button" lang="en">English</button></header>
+<div class="stats"><span><b data-text="points">نقاط المزرعة</b> <strong id="points"></strong></span><span><b data-text="harvested">المحاصيل المحصودة</b> <strong id="harvested"></strong></span><span><b data-text="level">المستوى</b> <strong id="level"></strong></span></div>
+<div class="layout"><section class="scene" id="scene">
+<svg viewBox="0 0 900 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#83c8d4"/><stop offset="1" stop-color="#f2e8ac"/></linearGradient><linearGradient id="grass" x2="0" y2="1"><stop stop-color="#9ac759"/><stop offset="1" stop-color="#3e7f49"/></linearGradient><pattern id="sprigs" width="45" height="37" patternUnits="userSpaceOnUse"><path d="M8 12l3 5 2-7m22 20 3 3 2-6" fill="none" stroke="#d5e889" opacity=".34"/><circle cx="17" cy="27" r="1.5" fill="#ffe6a0"/></pattern><g id="tree"><ellipse cy="8" rx="29" ry="8" fill="#254830" opacity=".35"/><path d="M-4 8V-35h8V8" fill="#795037"/><path d="M0-82Q29-65 26-43Q37-22 8-15Q-21-11-25-29Q-38-54 0-82Z" fill="#2f7548"/><path d="M-3-73Q-24-59-19-42Q-8-41 4-65" fill="#76b755"/></g></defs><rect width="900" height="540" fill="url(#sky)"/><circle cx="120" cy="75" r="33" fill="#fff0af"/><path d="M0 190Q105 46 248 148Q395 32 540 161Q715 49 900 164V385H0" fill="#70a87c"/><path d="M0 227Q166 129 405 213Q626 126 900 210V540H0" fill="url(#grass)"/><path d="M0 434Q147 319 85 258Q60 198 0 180" fill="none" stroke="#b8c77b" stroke-width="48"/><path d="M0 434Q147 319 85 258Q60 198 0 180" fill="none" stroke="#73b9bb" stroke-width="33"/><path d="M0 434Q147 319 85 258Q60 198 0 180" fill="none" stroke="#c2e0cc" stroke-width="2"/><path d="M0 251Q448 162 900 240V540H0" fill="url(#sprigs)"/><use href="#tree" x="144" y="223"/><use href="#tree" x="741" y="233"/><use href="#tree" x="807" y="266"/><use href="#tree" x="81" y="507"/><use href="#tree" x="829" y="503"/><path d="M126 265H779M135 492H776" stroke="#705738" stroke-width="8" stroke-dasharray="19 6" opacity=".6"/></svg>
+<div id="plots" class="plots"></div></section>
+<aside><h2 data-text="tools">المتجر والأدوات</h2><div id="actions" class="actions"></div><p id="selection" class="metrics"></p></aside></div>
+<p id="message" class="message" role="status"></p><p class="note" data-text="notice">نقاط تطوير محلية للعبة فقط. لا تتصل بأرصدة EN96 ولا تقبل السحب أو التحويل.</p><p id="storage" class="storage" role="status"></p>
+<noscript>يجب تفعيل JavaScript لتشغيل اللعبة. JavaScript is required.</noscript>
+</main>
+<script>
 const crops={"wheat":{"name":"قمح","icon":"🌾","cost":2,"reward":5,"seconds":30},"carrot":{"name":"جزر","icon":"🥕","cost":3,"reward":7,"seconds":60},"corn":{"name":"ذرة","icon":"🌽","cost":5,"reward":12,"seconds":90}};
 function initial(){return {points:20,harvested:0,plots:Array.from({length:9},()=>null)}}
 function valid(s){return !!s&&Number.isSafeInteger(s.points)&&s.points>=0&&Number.isSafeInteger(s.harvested)&&s.harvested>=0&&Array.isArray(s.plots)&&s.plots.length===9&&s.plots.every(p=>p===null||(p&&Object.prototype.hasOwnProperty.call(crops,p.crop)&&Number.isSafeInteger(p.planted)&&p.planted>=0))}
@@ -27,34 +33,163 @@ function act(s,index,crop,now){
  n.points-=c.cost;n.plots[index]={crop,planted:now};return {state:n,message:"تمت زراعة "+c.name};
 }
 
-const KEY="en96-farm-local-v1";
-let state=initial(),selected="wheat",storageOK=true;
-try{const saved=localStorage.getItem(KEY);if(saved){const p=JSON.parse(saved);if(valid(p))state=p;else storageOK=false;}}catch(e){storageOK=false;}
-const $=id=>document.getElementById(id);
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}catch(e){storageOK=false;}}
-function display(){
- const now=Date.now();
- $("points").textContent=state.points;
- $("harvested").textContent=state.harvested;
- $("storage").textContent=storageOK?"التقدم محلي على هذا الجهاز":"الحفظ المحلي غير متاح";
- document.querySelectorAll("[data-crop]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.crop===selected)));
- Array.from($("plots").children).forEach((b,i)=>{
-  const p=state.plots[i];let icon="🟫",label="ازرع هنا",detail=crops[selected].name,phase="empty";
-  if(p){const c=crops[p.crop],left=Math.max(0,Math.ceil((p.planted+c.seconds*1000-now)/1000));icon=left?"🌱":c.icon;label=left?c.name:"احصد "+c.name;detail=left?left+" ث":"+"+c.reward+" نقاط";phase=left?"growing":"ready";}
-  b.dataset.phase=phase;b.children[0].textContent=icon;b.children[1].textContent=label;b.children[2].textContent=detail;
-  b.setAttribute("aria-label","قطعة "+(i+1)+": "+label+"، "+detail);
- });
+const KEY = "en96-farm-local-v1";
+const extras = {
+  land: ["أرض إضافية", "Land deed", 8, 0, 0],
+  orchard: ["شجرة تفاح", "Apple tree", 9, 5, 45],
+  hen: ["دجاجة", "Hen", 12, 7, 60],
+  barn: ["حظيرة", "Barn", 15, 0, 0]
+};
+const english = {wheat:"Wheat",carrot:"Carrot",corn:"Corn"};
+const labels = {
+  title:["مزرعة سعيد","Happy Farm"], points:["نقاط المزرعة","Farm points"], harvested:["المحاصيل المحصودة","Crops harvested"],
+  level:["المستوى","Level"], tools:["المتجر والأدوات","Shop & tools"],
+  notice:["نقاط تطوير محلية للعبة فقط. لا تتصل بأرصدة EN96 ولا تقبل السحب أو التحويل.","Local development points only. They are separate from EN96 balances and cannot be transferred or withdrawn."]
+};
+const art = {
+  empty:'<path d="M15 36L39 27l26 9-25 10Z" fill="#be8752"/><path d="M36 34q-1-8 7-9-1 7-7 9" fill="#cee07f"/>',
+  locked:'<rect x="28" y="21" width="24" height="17" rx="4" fill="#e8c66f"/><path d="M33 22v-5a7 7 0 0114 0v5" fill="none" stroke="#e8c66f" stroke-width="3"/>',
+  wheat:'<path d="M21 41l3-25m15 27V10m17 31-2-24" stroke="#a4b95b" stroke-width="3"/><path d="M24 35Q10 23 24 13q12 11 0 22m15-5q-14-12 0-24 14 12 0 24m16 5q-12-11 0-22 12 11 0 22" fill="#ffcf64"/>',
+  carrot:'<path d="M36 26q-15 20-14 24 14-3 27-18 3-13-13-6" fill="#fa8d39"/><path d="M45 26q-5-18 7-18l-3 12q8-11 14-7-1 9-18 13" fill="#85b955"/>',
+  corn:'<path d="M33 28q-2-22 13-22 10 1 8 17L44 40Z" fill="#ffd05b"/><path d="M31 16q9 15 13 18l13-17q0 23-15 29-12-4-11-30" fill="#72a54c"/><path d="M39 15h12m-13 5h12" stroke="#bd873f"/>',
+  orchard:'<path d="M36 44l2-25h6l-1 25" fill="#9b623f"/><path d="M40 5q14-5 20 7 15 3 10 16-5 9-19 7-12 8-23-2-14 1-15-9-2-11 11-14 4-8 16-5" fill="#6ca84e"/><circle cx="31" cy="23" r="4" fill="#f68859"/><circle cx="54" cy="19" r="4" fill="#ff9a58"/>',
+  hen:'<path d="M29 35l-3 10m17-10 1 10" stroke="#eca64f" stroke-width="3"/><path d="M15 17l10 6q11-10 21-4l3-7q5-7 12-2 6 4 3 11l-8 9q-4 13-22 10-12-1-19-23" fill="#fff2d5"/><path d="M52 9l5-6 3 5 6-3-2 8" fill="#df6657"/><path d="M64 15l9 3-9 4" fill="#ffba52"/><circle cx="61" cy="14" r="1.5" fill="#442f2f"/><path d="M26 30q7 6 17-1" fill="none" stroke="#d3ab78" stroke-width="2"/>',
+  barn:'<path d="M17 24l29-9 20 8v19l-29 7-20-10Z" fill="#d8b07b"/><path d="M12 24 32 7l30-4 10 20-30 8-10-15-14 11" fill="#bd6242"/><path d="M38 48V34l11-3v14" fill="#6d4939"/><path d="M58 28l5-1v7l-5 2" fill="#fff0b6"/>'
+};
+const svg = id => `<svg viewBox="0 0 80 50" aria-hidden="true">${art[id] || art.empty}</svg>`;
+let lang = new URLSearchParams(location.search).get("lang") === "en" ? 1 : 0;
+const tr = (ar,en) => lang ? en : ar;
+let state = initial(), selected = "wheat", unavailable = false;
+function loadFarm() {
+  const raw = localStorage.getItem(KEY);
+  if (!raw) return {...initial(), lots:[]};
+  const saved = JSON.parse(raw);
+  if (!valid(saved)) throw Error("Invalid farm");
+  const lots = saved.lots === undefined ? [] : saved.lots;
+  if (!Array.isArray(lots) || lots.length > 3 || !lots.every(lot => lot === null ||
+      (lot && ["orchard","hen","barn"].includes(lot.kind) && Number.isSafeInteger(lot.since) && lot.since >= 0))) throw Error("Invalid lots");
+  return {...saved, lots};
 }
-for(const [key,c] of Object.entries(crops)){
- const b=document.createElement("button");b.type="button";b.dataset.crop=key;b.textContent=c.icon+" "+c.name+" · "+c.cost+" نقاط";
- b.addEventListener("click",()=>{selected=key;display();});$("seeds").appendChild(b);
+try { state = loadFarm(); } catch (_) { state.lots = []; unavailable = true; }
+const $ = id => document.getElementById(id);
+const name = id => extras[id]?.[lang] ?? (lang ? english[id] : crops[id].name);
+const points = n => `${n} ${tr("نقاط","points")}`;
+const countSeconds = (now,start,seconds) => Math.max(0,Math.ceil((start+seconds*1000-now)/1000));
+function result(next,ar,en) { return {state:next,message:tr(ar,en)}; }
+function useTile(index, now) {
+  const s = state;
+  if (index < 9) {
+    if (extras[selected] && !s.plots[index]) return result(s,"اختر قطعة توسعة لهذا العنصر.","Choose an expansion lot for this item.");
+    const click = act(s,index,selected,now);
+    if (!lang) return click;
+    const plot = s.plots[index];
+    const message = click.state === s ? (plot ? (countSeconds(now,plot.planted,crops[plot.crop].seconds) ? "The crop is still growing." : "Point limit reached.") : "Not enough farm points.") :
+      plot ? `Harvested ${name(plot.crop)} for ${points(crops[plot.crop].reward)}.` : `Planted ${name(selected)}.`;
+    return {state:click.state,message};
+  }
+  const slot = index - 9;
+  const lots = s.lots.slice();
+  if (slot >= lots.length) {
+    if (slot !== lots.length || selected !== "land") return result(s,"اختر سند الأرض ثم اشترِ القطعة المجاورة.","Select a land deed and buy the next adjacent lot.");
+    if (s.points < extras.land[2]) return result(s,"النقاط غير كافية.","Not enough farm points.");
+    lots.push(null);
+    return result({...s,lots,points:s.points-extras.land[2]},"تم شراء الأرض.","Expansion lot purchased.");
+  }
+  const lot = lots[slot];
+  if (!lot) {
+    if (!["orchard","hen","barn"].includes(selected)) return result(s,"اختر شجرة أو دجاجة أو حظيرة.","Choose a tree, hen, or barn.");
+    if (s.points < extras[selected][2]) return result(s,"النقاط غير كافية.","Not enough farm points.");
+    lots[slot] = {kind:selected,since:now};
+    return result({...s,lots,points:s.points-extras[selected][2]},"تم وضع العنصر.","Item placed.");
+  }
+  const [, , , reward, seconds] = extras[lot.kind];
+  if (!reward) return result(s,"الحظيرة موجودة في هذه القطعة.","The barn occupies this lot.");
+  if (countSeconds(now,lot.since,seconds)) return result(s,"الإنتاج غير جاهز بعد.","Production is still in progress.");
+  if (!Number.isSafeInteger(s.points+reward)) return result(s,"تم بلوغ حد النقاط.","Point limit reached.");
+  lots[slot] = {...lot,since:now};
+  return result({...s,lots,points:s.points+reward},`تم الجمع وإضافة ${points(reward)}.`,`Collected produce for ${points(reward)}.`);
 }
-for(let i=0;i<9;i++){
- const b=document.createElement("button");b.type="button";b.className="plot";
- for(const tag of ["span","strong","small"]){b.appendChild(document.createElement(tag));}
- b.addEventListener("click",()=>{const result=act(state,i,selected,Date.now());if(result.state!==state){state=result.state;save();} $("message").textContent=result.message;display();});
- $("plots").appendChild(b);
-}
-display();setInterval(display,1000);
 
-</script></body></html>
+async function transact(index) {
+  const apply = () => {
+    if (unavailable) return;
+    try {
+      state = loadFarm();
+      const change = useTile(index,Date.now());
+      if (change.state !== state) {
+        localStorage.setItem(KEY,JSON.stringify(change.state));
+        state = change.state;
+      }
+      $("message").textContent = change.message;
+    } catch (_) { unavailable = true; }
+    draw();
+  };
+  if (navigator.locks) await navigator.locks.request(KEY,apply);
+  else apply();
+}
+
+function draw() {
+  const now = Date.now();
+  $("points").textContent = state.points.toLocaleString(lang ? "en" : "ar");
+  $("harvested").textContent = state.harvested.toLocaleString(lang ? "en" : "ar");
+  $("level").textContent = 1 + Math.floor(state.harvested/5);
+  $("storage").textContent = unavailable ? tr("تعذر الحفظ أو قراءة الحفظ الحالي. لم يُستبدل الحفظ.","Local save could not be read or written. Existing data was preserved.") : "";
+  $("selection").textContent = tr(`الأداة المحددة: ${name(selected)}`,`Selected: ${name(selected)}`);
+  document.querySelectorAll("[data-item]").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.item===selected)));
+  [...$("plots").children].forEach((button,index) => {
+    let icon="empty", title=tr("ازرع هنا","Plant here"), detail="", phase="empty";
+    const plot = state.plots[index];
+    if (index < 9 && plot) {
+      const crop = crops[plot.crop], remaining = countSeconds(now,plot.planted,crop.seconds);
+      icon = plot.crop; phase = remaining ? "growing" : "ready";
+      title = name(icon); detail = remaining ? `${remaining} ${tr("ث","s")}` : tr("جاهز للحصاد","Ready to harvest");
+    } else if (index >= 9) {
+      const slot = index-9, lot = state.lots[slot];
+      if (lot) {
+        icon = lot.kind; title = name(icon);
+        const seconds = extras[icon][4], remaining = countSeconds(now,lot.since,seconds);
+        phase = !seconds ? "empty" : remaining ? "growing" : "ready";
+        detail = !seconds ? "" : remaining ? `${remaining} ${tr("ث","s")}` : tr("جاهز للجمع","Ready to collect");
+      } else if (slot < state.lots.length) title = tr("قطعة مملوكة","Owned lot");
+      else {
+        icon = "locked"; phase = "locked"; title = tr("أرض إضافية","Expansion lot");
+        detail = slot === state.lots.length ? points(extras.land[2]) : tr("أرض مجاورة أولاً","Adjacent lot first");
+      }
+    }
+    const markup = `${svg(icon)}<strong>${title}</strong><small>${detail}</small>`;
+    if (button.dataset.render !== markup) {button.innerHTML = markup; button.dataset.render = markup;}
+    button.dataset.phase = phase;
+    button.setAttribute("aria-label", `${tr("قطعة","Plot")} ${index+1}: ${title} ${detail}`);
+  });
+}
+function translate() {
+  document.documentElement.lang = lang ? "en" : "ar";
+  document.documentElement.dir = lang ? "ltr" : "rtl";
+  $("language").textContent = tr("English","العربية");
+  $("language").lang = tr("en","ar");
+  $("scene").setAttribute("aria-label",tr("أرض المزرعة","Farm field"));
+  document.querySelectorAll("[data-text]").forEach(node => node.textContent = labels[node.dataset.text][lang]);
+  $("actions").replaceChildren();
+  for (const id of [...Object.keys(crops),...Object.keys(extras)]) {
+    const button = document.createElement("button"); button.type="button"; button.dataset.item=id;
+    button.innerHTML = `${svg(id === "land" ? "locked" : id)}<span>${name(id)}<small>${points(crops[id]?.cost ?? extras[id][2])}</small></span>`;
+    button.addEventListener("click",() => {selected=id;draw();}); $("actions").append(button);
+  }
+  $("message").textContent=tr("اختر بذوراً ثم اضغط قطعة أرض فارغة.","Choose seeds, then select an empty plot.");
+  draw();
+}
+for (let index=0; index<12; index++) {
+  const button=document.createElement("button"); button.type="button"; button.className="plot";
+  button.addEventListener("click",() => transact(index)); $("plots").append(button);
+}
+$("language").addEventListener("click",() => {lang=1-lang;translate();});
+window.addEventListener("storage",event => {
+  if (event.key !== KEY) return;
+  try {state=loadFarm();} catch (_) {unavailable=true;}
+  draw();
+});
+translate();
+setInterval(() => {if (!document.hidden) draw();},1000);
+
+</script>
+</html>
