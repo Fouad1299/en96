@@ -259,3 +259,77 @@ html[dir="rtl"] .roman-shell .scene, html[dir="rtl"] .roman-shell aside { direct
 @media (prefers-reduced-motion: reduce) {
   .roman-shell .plot { transition: none; }
 }
+
+/* Desktop field hit areas follow the perspective of the foreground estate.
+   Keep the existing accessible native buttons and their game handlers.
+   The illustrated landscape is still a static reference, not a world mesh. */
+@media (min-width: 1100px) {
+  .roman-shell .plots > .plot:nth-child(-n+9) {
+    width: clamp(70px, 10%, 108px);
+    min-height: 50px;
+    height: clamp(50px, 5.8vh, 64px);
+    padding: 3px;
+    background: transparent;
+    border: 0;
+    border-radius: 5px;
+    box-shadow: none;
+    isolation: isolate;
+    align-content: center;
+  }
+  .roman-shell .plots > .plot:nth-child(-n+9)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    transform: skewX(-13deg);
+    border: 1px solid #e6c68aaa;
+    border-radius: 3px;
+    background: #5c3c231f;
+    box-shadow: 0 1px 4px #21150955;
+  }
+  .roman-shell .plots > .plot:nth-child(-n+9)[data-phase="empty"]::before {
+    background: repeating-linear-gradient(157deg, #68482cc4 0 5px, #805a36c4 6px 11px);
+  }
+  .roman-shell .plots > .plot:nth-child(-n+9)[data-phase="growing"]::before {
+    background: #42612740;
+  }
+  .roman-shell .plots > .plot:nth-child(-n+9)[data-phase="ready"]::before {
+    background: #c28e2850;
+    border: 2px solid #ffe299;
+    box-shadow: 0 0 9px #f8ce63b0;
+  }
+  .roman-shell .plots > .plot:nth-child(-n+9) svg {
+    width: 35px;
+    height: 23px;
+    filter: drop-shadow(0 1px 2px #2a1b0a);
+  }
+  .roman-shell .plots > .plot:nth-child(-n+9) strong,
+  .roman-shell .plots > .plot:nth-child(-n+9) small:not(:empty) {
+    max-width: 100%;
+    background: #21180fef;
+    padding: 1px 5px;
+    border-radius: 4px;
+    text-shadow: none;
+    color: #fff2d5;
+  }
+  .roman-shell .plots > .plot:nth-child(-n+9):hover::before,
+  .roman-shell .plots > .plot:nth-child(-n+9):focus-visible::before {
+    border: 2px solid #fff1b6;
+    background-color: #aa773333;
+  }
+  .roman-shell .plot:nth-child(1) { --land-x: 20%; --land-y: .60; }
+  .roman-shell .plot:nth-child(2) { --land-x: 31%; --land-y: .60; }
+  .roman-shell .plot:nth-child(3) { --land-x: 42%; --land-y: .60; }
+  .roman-shell .plot:nth-child(4) { --land-x: 23%; --land-y: .72; }
+  .roman-shell .plot:nth-child(5) { --land-x: 34%; --land-y: .72; }
+  .roman-shell .plot:nth-child(6) { --land-x: 45%; --land-y: .72; }
+  .roman-shell .plot:nth-child(7) { --land-x: 26%; --land-y: .84; }
+  .roman-shell .plot:nth-child(8) { --land-x: 37%; --land-y: .84; }
+  .roman-shell .plot:nth-child(9) { --land-x: 48%; --land-y: .84; }
+  .roman-shell .plots > .plot:nth-child(n+10):nth-child(-n+12)[data-phase="locked"] {
+    background: #252d22c9;
+    border: 1px dashed #edce8e;
+    border-radius: 7px;
+  }
+}
