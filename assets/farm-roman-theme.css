@@ -333,3 +333,63 @@ html[dir="rtl"] .roman-shell .scene, html[dir="rtl"] .roman-shell aside { direct
     border-radius: 7px;
   }
 }
+
+
+/* Render a distinct soil-and-crop object within the existing hit area. */
+.roman-shell .plots > .plot:has(> .field-art) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 65px;
+  height: 65px;
+  gap: 1px;
+  padding: 2px;
+  isolation: isolate;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #fff2d5;
+}
+.roman-shell .plots > .plot:has(> .field-art)::before { display: none; }
+.roman-shell .plots > .plot > svg.field-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  filter: drop-shadow(0 2px 2px #23170c88);
+  pointer-events: none;
+  z-index: -1;
+}
+.roman-shell .plots > .plot:has(> .field-art) > strong,
+.roman-shell .plots > .plot:has(> .field-art) > small:not(:empty) {
+  max-width: 100%;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: #22180ee8;
+  color: #fff3ce;
+  font-size: .63rem;
+  line-height: 1.15;
+}
+.roman-shell .plots > .plot[data-phase="ready"]:has(> .field-art) > svg.field-art {
+  filter: drop-shadow(0 0 4px #ffce68) drop-shadow(0 2px 2px #21160a);
+}
+.roman-shell .plots > .plot:has(> .field-art):hover,
+.roman-shell .plots > .plot:has(> .field-art):focus-visible {
+  background: #e2bf4930;
+  outline: 2px solid #ffdfa1;
+  outline-offset: 1px;
+}
+@media (min-width: 1100px) {
+  .roman-shell .plots > .plot:nth-child(-n+12):has(> .field-art) {
+    position: absolute;
+    width: clamp(76px, 10.4%, 114px);
+    height: 64px;
+    min-height: 64px;
+  }
+}
+@media (max-width: 680px) {
+  .roman-shell .plots > .plot:has(> .field-art) { min-height: 62px; height: 62px; }
+}
