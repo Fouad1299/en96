@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ازرع أرضك واعتنِ بالحيوانات وطوّر مزرعتك في لعبة مزرعة سعيد.">
+<title>مزرعة سعيد | Happy Farm</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#113b32;color:#eff7dd;font:16px system-ui,sans-serif}main{margin:auto;max-width:1200px;padding:18px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}h1,h2,p{margin:0}h1{font-size:clamp(24px,5vw,40px)}h2{font-size:1.15rem}.eyebrow{color:#bfe080;font-size:.84rem}.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.stats span{padding:8px 14px;background:#214e42;border-radius:14px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,285px);gap:14px}.scene{position:relative;isolation:isolate;min-height:470px;display:grid;place-items:center;padding:55px 8% 30px;border-radius:23px;overflow:hidden;background:#64a151}.scene>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,510px);gap:8px;direction:ltr}.plot{min-width:0;min-height:99px;border:2px solid #ad875d;border-radius:15px;color:#fff8dc;background:repeating-linear-gradient(164deg,#765032 0 8px,#845a36 9px 15px);box-shadow:0 5px #483728,0 10px 12px #213c4240;display:grid;justify-items:center;align-content:center;gap:2px;padding:5px;line-height:1.22}.plot[data-phase=ready]{border-color:#f7de76;box-shadow:0 5px #60602f,0 0 14px #ffe88b66}.plot[data-phase=locked]{background:#375940;border-color:#82aa6e;box-shadow:0 5px #264230}.plot small{font-size:.72rem}.plot svg{height:45px;width:65px;max-width:100%;filter:drop-shadow(0 2px 2px #25170766)}aside{display:flex;flex-direction:column;gap:12px;background:#eaf3d8;color:#234637;padding:15px;border-radius:22px}.actions{display:grid;gap:7px}.actions button{text-align:start;display:flex;align-items:center;gap:8px}.actions button small{display:block}.actions svg{width:42px;height:38px;flex:none}.metrics{min-height:2.6em}.note{color:#bed9b2;font-size:.85rem;margin-top:12px}button{cursor:pointer;background:#fff8e5;color:#204439;padding:8px;border:1px solid #a9bd8f;border-radius:11px;min-height:44px;font:inherit}button[aria-pressed=true]{background:#235846;color:#fff;border-color:#235846}button:focus-visible{outline:3px solid #ffbd45;outline-offset:2px}.message{color:#f5e6a2;margin-top:11px;min-height:1.5em}.storage{color:#ffdbb1}@media(max-width:680px){main{padding:10px}.layout{grid-template-columns:1fr}.scene{min-height:350px;padding:36px 7% 18px}.plot{min-height:84px}.plot svg{height:36px}.actions{grid-template-columns:repeat(3,minmax(0,1fr))}.actions button{flex-direction:column;text-align:center;justify-content:center}.stats span{padding:6px 8px;font-size:.8rem}.plots{gap:6px}}
+body{background:#241911;color:#fff2ce}.eyebrow,.note{color:#e9cb8c}.stats span,aside{background:#3d2b20;color:#fff1cc;border:1px solid #b18b54}.scene{background:#5e7541;padding:0;display:block;min-height:520px;border:2px solid #b18b54;touch-action:none}.roman-world{position:absolute;inset:0;display:grid;place-items:end center;overflow:auto;padding:36px 6% 25px;background:center center/cover no-repeat url('./farm-scene.svg');transform-origin:center;overscroll-behavior:contain}.roman-world>svg{display:none}.plots{width:min(100%,520px);margin-top:155px;gap:8px}.plot{min-height:82px;background:repeating-linear-gradient(157deg,#51301ae8 0 8px,#79522ee8 9px 16px);border-color:#d5ad74;box-shadow:0 4px #3c281d,0 8px 14px #22180d77}.plot[data-phase=locked]{background:#2e422de8}.camera{position:absolute;left:10px;top:10px;display:flex;gap:5px;direction:ltr}.camera button{min-width:44px;font-size:1.3rem}.actions button{background:#f9e6ba}.actions button[aria-pressed=true]{background:#8e3a29;color:white}.message{color:#ffe5a3}@media(max-width:680px){.scene{min-height:490px}.roman-world{padding-inline:5%}.plot{min-height:74px}}
+</style>
+<link rel="stylesheet" href="./assets/farm-roman-theme.css">
+<link rel="stylesheet" href="./assets/farm-roman-kingdom.css">
+<main class="roman-shell">
+<header class="game-header">
+<div class="game-brand"><img src="./assets/en96-icon-32.svg" width="56" height="56" alt=""><div><p class="eyebrow" dir="ltr">EN96 · ROMAN FARM</p><h1 data-text="title">مزرعة سعيد</h1></div></div>
+<div class="stats"><span><b data-text="points">نقاط المزرعة</b> <strong id="points"></strong></span><span><b data-text="harvested">المحاصيل المحصودة</b> <strong id="harvested"></strong></span><span><b data-text="level">المستوى</b> <strong id="level"></strong></span></div>
+<button id="language" type="button" lang="en">English</button>
+</header>
+<div class="layout"><section class="scene" id="scene">
+<svg viewBox="0 0 900 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#83c8d4"/><stop offset="1" stop-color="#f2e8ac"/></linearGradient><linearGradient id="grass" x2="0" y2="1"><stop stop-color="#9ac759"/><stop offset="1" stop-color="#3e7f49"/></linearGradient><pattern id="sprigs" width="45" height="37" patternUnits="userSpaceOnUse"><path d="M8 12l3 5 2-7m22 20 3 3 2-6" fill="none" stroke="#d5e889" opacity=".34"/><circle cx="17" cy="27" r="1.5" fill="#ffe6a0"/></pattern><g id="tree"><ellipse cy="8" rx="29" ry="8" fill="#254830" opacity=".35"/><path d="M-4 8V-35h8V8" fill="#795037"/><path d="M0-82Q29-65 26-43Q37-22 8-15Q-21-11-25-29Q-38-54 0-82Z" fill="#2f7548"/><path d="M-3-73Q-24-59-19-42Q-8-41 4-65" fill="#76b755"/></g></defs><rect width="900" height="540" fill="url(#sky)"/><circle cx="120" cy="75" r="33" fill="#fff0af"/><path d="M0 190Q105 46 248 148Q395 32 540 161Q715 49 900 164V385H0" fill="#70a87c"/><path d="M0 227Q166 129 405 213Q626 126 900 210V540H0" fill="url(#grass)"/><path d="M0 434Q147 319 85 258Q60 198 0 180" fill="none" stroke="#b8c77b" stroke-width="48"/><path d="M0 434Q147 319 85 258Q60 198 0 180" fill="none" stroke="#73b9bb" stroke-width="33"/><path d="M0 434Q147 319 85 258Q60 198 0 180" fill="none" stroke="#c2e0cc" stroke-width="2"/><path d="M0 251Q448 162 900 240V540H0" fill="url(#sprigs)"/><use href="#tree" x="144" y="223"/><use href="#tree" x="741" y="233"/><use href="#tree" x="807" y="266"/><use href="#tree" x="81" y="507"/><use href="#tree" x="829" y="503"/><path d="M126 265H779M135 492H776" stroke="#705738" stroke-width="8" stroke-dasharray="19 6" opacity=".6"/></svg>
+<div id="plots" class="plots"></div></section>
+<aside><h2 data-text="tools">المتجر والأدوات</h2><div id="actions" class="actions"></div><p id="selection" class="metrics"></p></aside></div>
+<p id="message" class="message" role="status"></p><p class="note" data-text="notice">نقاط تطوير محلية للعبة فقط. لا تتصل بأرصدة EN96 ولا تقبل السحب أو التحويل.</p><p id="storage" class="storage" role="status"></p>
+<noscript>يجب تفعيل JavaScript لتشغيل اللعبة. JavaScript is required.</noscript>
+</main>
+<script>
+const crops={"wheat":{"name":"قمح","icon":"🌾","cost":2,"reward":5,"seconds":30},"carrot":{"name":"جزر","icon":"🥕","cost":3,"reward":7,"seconds":60},"corn":{"name":"ذرة","icon":"🌽","cost":5,"reward":12,"seconds":90}};
+function initial(){return {points:1250000,harvested:0,plots:Array.from({length:9},()=>null),lots:[],inventory:{coins:1250000,wheat:683420,grapes:47300,olive:287500,stone:165200,gems:9860}}}
+function valid(s){return !!s&&Number.isSafeInteger(s.points)&&s.points>=0&&Number.isSafeInteger(s.harvested)&&s.harvested>=0&&Array.isArray(s.plots)&&s.plots.length===9&&s.plots.every(p=>p===null||(p&&Object.prototype.hasOwnProperty.call(crops,p.crop)&&Number.isSafeInteger(p.planted)&&p.planted>=0))}
+function act(s,index,crop,now){
+ if(!valid(s)||!Number.isInteger(index)||index<0||index>=9||!Number.isSafeInteger(now)||now<0)return {state:s,message:"بيانات غير صالحة"};
+ const p=s.plots[index];let n={...s,plots:s.plots.slice()};
+ if(p){const c=crops[p.crop];if(now-p.planted<c.seconds*1000)return {state:s,message:"المحصول لم ينضج بعد"};
+  if(!Number.isSafeInteger(s.points+c.reward)||!Number.isSafeInteger(s.harvested+1))return {state:s,message:"تم بلوغ حد النقاط"};
+  n.points+=c.reward;n.harvested++;n.plots[index]=null;return {state:n,message:"تم حصاد "+c.name+" وإضافة "+c.reward+" نقاط"};
+ }
+ if(!Object.prototype.hasOwnProperty.call(crops,crop))return {state:s,message:"اختر محصولاً"};
+ const c=crops[crop];if(s.points<c.cost)return {state:s,message:"نقاط غير كافية"};
+ n.points-=c.cost;n.plots[index]={crop,planted:now};return {state:n,message:"تمت زراعة "+c.name};
+}
+
+const KEY = "en96-farm-local-v1";
+const extras = {
+  land: ["أرض إضافية", "Land deed", 8, 0, 0],
+  orchard: ["شجرة تفاح", "Apple tree", 9, 5, 45],
+  hen: ["دجاجة", "Hen", 12, 7, 60],
+  barn: ["حظيرة", "Barn", 15, 0, 0],
+  road: ["طريق", "Road", 4, 0, 0],
+  market: ["سوق", "Market", 18, 0, 0],
+  olive: ["بستان زيتون", "Olive grove", 14, 8, 75],
+  vineyard: ["كروم العنب", "Vineyard", 16, 10, 90],
+  sheep: ["خروف", "Sheep", 13, 6, 70],
+  horse: ["حصان", "Horse", 20, 12, 120],
+  fountain: ["نافورة", "Fountain", 22, 0, 0],
+  mine: ["منجم", "Mine", 26, 18, 150]
+};
+const english = {wheat:"Wheat",carrot:"Carrot",corn:"Corn"};
+const labels = {
+  title:["مزرعة سعيد","Happy Farm"], points:["نقاط المزرعة","Farm points"], harvested:["المحاصيل المحصودة","Crops harvested"],
+  level:["المستوى","Level"], tools:["المتجر والأدوات","Shop & tools"],
+  notice:["نقاط تطوير محلية للعبة فقط. لا تتصل بأرصدة EN96 ولا تقبل السحب أو التحويل.","Local development points only. They are separate from EN96 balances and cannot be transferred or withdrawn."]
+};
+const art = {
+  empty:'<path d="M15 36L39 27l26 9-25 10Z" fill="#be8752"/><path d="M36 34q-1-8 7-9-1 7-7 9" fill="#cee07f"/>',
+  locked:'<rect x="28" y="21" width="24" height="17" rx="4" fill="#e8c66f"/><path d="M33 22v-5a7 7 0 0114 0v5" fill="none" stroke="#e8c66f" stroke-width="3"/>',
+  wheat:'<path d="M21 41l3-25m15 27V10m17 31-2-24" stroke="#a4b95b" stroke-width="3"/><path d="M24 35Q10 23 24 13q12 11 0 22m15-5q-14-12 0-24 14 12 0 24m16 5q-12-11 0-22 12 11 0 22" fill="#ffcf64"/>',
+  carrot:'<path d="M36 26q-15 20-14 24 14-3 27-18 3-13-13-6" fill="#fa8d39"/><path d="M45 26q-5-18 7-18l-3 12q8-11 14-7-1 9-18 13" fill="#85b955"/>',
+  corn:'<path d="M33 28q-2-22 13-22 10 1 8 17L44 40Z" fill="#ffd05b"/><path d="M31 16q9 15 13 18l13-17q0 23-15 29-12-4-11-30" fill="#72a54c"/><path d="M39 15h12m-13 5h12" stroke="#bd873f"/>',
+  orchard:'<path d="M36 44l2-25h6l-1 25" fill="#9b623f"/><path d="M40 5q14-5 20 7 15 3 10 16-5 9-19 7-12 8-23-2-14 1-15-9-2-11 11-14 4-8 16-5" fill="#6ca84e"/><circle cx="31" cy="23" r="4" fill="#f68859"/><circle cx="54" cy="19" r="4" fill="#ff9a58"/>',
+  hen:'<path d="M29 35l-3 10m17-10 1 10" stroke="#eca64f" stroke-width="3"/><path d="M15 17l10 6q11-10 21-4l3-7q5-7 12-2 6 4 3 11l-8 9q-4 13-22 10-12-1-19-23" fill="#fff2d5"/><path d="M52 9l5-6 3 5 6-3-2 8" fill="#df6657"/><path d="M64 15l9 3-9 4" fill="#ffba52"/><circle cx="61" cy="14" r="1.5" fill="#442f2f"/><path d="M26 30q7 6 17-1" fill="none" stroke="#d3ab78" stroke-width="2"/>',
+  barn:'<path d="M17 24l29-9 20 8v19l-29 7-20-10Z" fill="#d8b07b"/><path d="M12 24 32 7l30-4 10 20-30 8-10-15-14 11" fill="#bd6242"/><path d="M38 48V34l11-3v14" fill="#6d4939"/><path d="M58 28l5-1v7l-5 2" fill="#fff0b6"/>',
+  road:'<path d="M14 42 29 8h22l15 34-10 5-13-29-13 29Z" fill="#bb9a68"/><path d="m38 36 2-5h4l2 5-4 3Z" fill="#f4dfa8"/>',
+  market:'<path d="M16 22h48v25H16Z" fill="#c8914b"/><path d="M11 20 18 7h44l8 13Z" fill="#a84d32"/><path d="M18 8h11v12H13Zm22 0h11v12H40Zm20 0h8l7 12H60Z" fill="#e6bd71"/><path d="M23 30h12v17H23Zm19 0h16v7H42Z" fill="#fff0bd"/>',
+  olive:'<path d="M38 44V22" stroke="#705136" stroke-width="4"/><circle cx="29" cy="17" r="12" fill="#7c9a4b"/><circle cx="47" cy="15" r="13" fill="#92a95a"/><circle cx="40" cy="8" r="10" fill="#a1b66a"/><circle cx="29" cy="23" r="4" fill="#546b35"/><circle cx="49" cy="21" r="4" fill="#607c3e"/>',
+  vineyard:'<path d="M15 40h50M40 40V9" stroke="#795136" stroke-width="4"/><circle cx="29" cy="17" r="12" fill="#6d8e45"/><circle cx="50" cy="17" r="12" fill="#78954a"/><circle cx="31" cy="26" r="5" fill="#70406e"/><circle cx="47" cy="27" r="5" fill="#7a4478"/><circle cx="39" cy="31" r="5" fill="#60356a"/>',
+  sheep:'<path d="M22 29q-8-14 6-17 8-7 15 2 17-2 17 13 3 10-12 12H30q-12 0-8-10" fill="#fff1cd"/><circle cx="55" cy="24" r="9" fill="#66584a"/><path d="M28 37v8m23-8v8" stroke="#66584a" stroke-width="3"/><circle cx="58" cy="21" r="1" fill="#fff"/>',
+  horse:'<path d="M18 31q12-13 32-9l8 7 10-5-5 12-10 4-10 7H23l-5-16" fill="#9a5d32"/><path d="M50 22q8-14 16-4l-5 11" fill="#743e26"/><path d="M25 35v12m23-10v10" stroke="#743e26" stroke-width="3"/><path d="M18 31l-10-7" stroke="#743e26" stroke-width="3"/>',
+  fountain:'<ellipse cx="40" cy="42" rx="31" ry="8" fill="#67a7a3"/><path d="M23 39V27q17-12 34 0v12" fill="#d6c18b"/><path d="M36 27V14q4-8 8 0v13" fill="#dfcf9c"/><path d="M40 16q-20-17-18 7m18-7q20-17 18 7" fill="none" stroke="#77c4c3" stroke-width="3"/>',
+  mine:'<path d="M10 41 40 10l30 31Z" fill="#8a7357"/><path d="M26 41V28q14-14 28 0v13" fill="#33271d"/><path d="M17 41h46" stroke="#c69a51" stroke-width="4"/><circle cx="32" cy="23" r="3" fill="#e1be68"/><circle cx="50" cy="31" r="3" fill="#d8b85f"/>'
+};
+const svg = id => `<svg viewBox="0 0 80 50" aria-hidden="true">${art[id] || art.empty}</svg>`;
+let lang = new URLSearchParams(location.search).get("lang") === "en" ? 1 : 0;
+const tr = (ar,en) => lang ? en : ar;
+let state = initial(), selected = "wheat", unavailable = false;
+function loadFarm() {
+  const raw = localStorage.getItem(KEY);
+  if (!raw) return {...initial(), lots:[]};
+  const saved = JSON.parse(raw);
+  if (!valid(saved)) throw Error("Invalid farm");
+  const lots = saved.lots === undefined ? [] : saved.lots;
+  if (!Array.isArray(lots) || !lots.every(lot => lot === null ||
+      (lot && ((["orchard","hen","barn","road","market","olive","vineyard","sheep","horse","fountain","mine"].includes(lot.kind) && Number.isSafeInteger(lot.since) && lot.since >= 0) ||
+      (lot.kind === "crop" && Object.prototype.hasOwnProperty.call(crops,lot.crop) && Number.isSafeInteger(lot.planted) && lot.planted >= 0))))) throw Error("Invalid lots");
+  return {...saved, lots};
+}
+try { state = loadFarm(); } catch (_) { state.lots = []; unavailable = true; }
+const $ = id => document.getElementById(id);
+const name = id => extras[id]?.[lang] ?? (lang ? english[id] : crops[id].name);
+const points = n => `${n} ${tr("نقاط","points")}`;
+const countSeconds = (now,start,seconds) => Math.max(0,Math.ceil((start+seconds*1000-now)/1000));
+function result(next,ar,en) { return {state:next,message:tr(ar,en)}; }
+function useTile(index, now) {
+  const s = state;
+  if (!Number.isSafeInteger(index) || index < 0 || index >= 10 + s.lots.length) {
+    return result(s,"قطعة غير صالحة.","Invalid plot.");
+  }
+  if (index < 9) {
+    if (extras[selected] && !s.plots[index]) return result(s,"اختر قطعة توسعة لهذا العنصر.","Choose an expansion lot for this item.");
+    const click = act(s,index,selected,now);
+    if (!lang) return click;
+    const plot = s.plots[index];
+    const message = click.state === s ? (plot ? (countSeconds(now,plot.planted,crops[plot.crop].seconds) ? "The crop is still growing." : "Point limit reached.") : "Not enough farm points.") :
+      plot ? `Harvested ${name(plot.crop)} for ${points(crops[plot.crop].reward)}.` : `Planted ${name(selected)}.`;
+    return {state:click.state,message};
+  }
+  const slot = index - 9;
+  const lots = s.lots.slice();
+  if (slot >= lots.length) {
+    if (slot !== lots.length || selected !== "land") return result(s,"اختر سند الأرض ثم اشترِ القطعة المجاورة.","Select a land deed and buy the next adjacent lot.");
+    if (s.points < extras.land[2]) return result(s,"النقاط غير كافية.","Not enough farm points.");
+    lots.push(null);
+    return result({...s,lots,points:s.points-extras.land[2]},"تم شراء الأرض.","Expansion lot purchased.");
+  }
+  const lot = lots[slot];
+  if (lot?.kind === "crop" || (!lot && Object.hasOwn(crops,selected))) {
+    const plot = lot ? {crop:lot.crop,planted:lot.planted} : null;
+    const virtual = {...s,plots:[plot,...Array(8).fill(null)]};
+    const change = act(virtual,0,selected,now);
+    if (change.state === virtual) {
+      return result(s,change.message,plot && countSeconds(now,plot.planted,crops[plot.crop].seconds)
+        ? "The crop is still growing." : plot ? "Point limit reached." : "Not enough farm points.");
+    }
+    const {points:balance,harvested,plots:[next]} = change.state;
+    lots[slot]=next ? {kind:"crop",...next} : null;
+    return result({...s,lots,points:balance,harvested},change.message,plot ? `Harvested ${name(plot.crop)}.` : `Planted ${name(selected)}.`);
+  }
+  if (!lot) {
+    if (!["orchard","hen","barn","road","market","olive","vineyard","sheep","horse","fountain","mine"].includes(selected)) return result(s,"اختر بذورًا أو شجرة أو حيوانًا أو مبنى أو طريقًا.","Choose seeds, an animal, a building, or a road.");
+    if (s.points < extras[selected][2]) return result(s,"النقاط غير كافية.","Not enough farm points.");
+    lots[slot] = {kind:selected,since:now};
+    return result({...s,lots,points:s.points-extras[selected][2]},"تم وضع العنصر.","Item placed.");
+  }
+  if (lot.kind === "road") return result(s,"الطريق جاهز لربط أراضي المزرعة.","Road is ready to connect farm plots.");
+  if (lot.kind === "market") return result(s,"افتح السوق من المبنى لمراجعة أسعار المحاصيل.","Open the market building to review crop prices.");
+  const [, , , reward, seconds] = extras[lot.kind];
+  if (!reward) return result(s,"الحظيرة موجودة في هذه القطعة.","The barn occupies this lot.");
+  if (countSeconds(now,lot.since,seconds)) return result(s,"الإنتاج غير جاهز بعد.","Production is still in progress.");
+  if (!Number.isSafeInteger(s.points+reward)) return result(s,"تم بلوغ حد النقاط.","Point limit reached.");
+  lots[slot] = {...lot,since:now};
+  return result({...s,lots,points:s.points+reward},`تم الجمع وإضافة ${points(reward)}.`,`Collected produce for ${points(reward)}.`);
+}
+
+async function transact(index) {
+  const apply = () => {
+    if (unavailable) { draw(); return; }
+    let purchasedLand = false;
+    try {
+      state = loadFarm();
+      const buyingLand = selected === "land" && index === 9 + state.lots.length;
+      const change = useTile(index,Date.now());
+      const changed = change.state !== state;
+      if (changed) {
+        localStorage.setItem(KEY,JSON.stringify(change.state));
+        state = change.state;
+        purchasedLand = buyingLand;
+      }
+      $("message").textContent = change.message;
+    } catch (_) { unavailable = true; }
+    draw();
+    if (purchasedLand && window.innerWidth <= 680) {
+      $("plots").children[index + 1]?.scrollIntoView({block:"nearest"});
+    }
+  };
+  if (navigator.locks) await navigator.locks.request(KEY,apply);
+  else apply();
+}
+
+
+/* Independent procedural field art. Rendering only; no state writes. */
+function fieldStage(plot, now) {
+  if (!plot) return 0;
+  const duration = crops[plot.crop].seconds * 1000;
+  const elapsed = Math.max(0, now - plot.planted);
+  return elapsed >= duration ? 3 : elapsed < duration / 3 ? 1 : 2;
+}
+function fieldArt(kind, stage) {
+  const soil = '<path d="M19 14Q69 10 119 14M17 25Q67 21 116 25M14 37Q64 33 113 37M11 49Q61 45 110 49M8 61Q58 57 107 61" fill="none" stroke="#53391f" stroke-width="3.5" stroke-linecap="round" opacity=".82"/><path d="M19 12Q69 8 119 12M17 23Q67 19 116 23M14 35Q64 31 113 35M11 47Q61 43 110 47M8 59Q58 55 107 59" fill="none" stroke="#b18451" stroke-width="1" stroke-linecap="round" opacity=".86"/>';
+  const sprout = '<path d="M0 0V-11" stroke="#779b37" stroke-width="1.6"/><path d="M0-7Q-11-16-10-6Q-5-2 0-7M0-10Q10-19 11-11Q5-6 0-10" fill="#82a83e" stroke="#405a29" stroke-width=".7"/>';
+  const wheat = mature => '<path d="M0 1V-26M0-7L-8-16M0-11L7-20" stroke="' + (mature ? '#d4a84b' : '#75923d') + '" stroke-width="1.7"/>' + (mature ? '<path d="M0-13Q-8-17-6-22Q-3-24 0-19Q3-25 7-23Q9-18 0-13M0-20Q-6-24-4-29Q-1-30 0-25Q3-31 6-28Q8-25 0-20M0-26Q-4-29 0-34Q5-30 0-26" fill="#e9bb59" stroke="#a8752e" stroke-width=".6"/>' : '<path d="M0-7Q-12-9-10-18Q-4-17 0-7M0-11Q10-12 10-23Q4-20 0-11" fill="#91ab43" stroke="#536b2d" stroke-width=".6"/>');
+  const carrot = mature => (mature ? '<path d="M-5-4Q-8-1-4 5L1 12Q9 0 5-4Z" fill="#e88a38" stroke="#9f5123" stroke-width=".9"/><path d="M-4 0L2 1M-1 5L3 5" stroke="#ae5d28" stroke-width=".8"/>' : '') + '<path d="M0-2Q-11-12-8-21Q-1-16 0-2M0-3Q-2-21 2-26Q8-19 0-3M1-3Q8-22 13-18Q13-11 1-3" fill="#799d38" stroke="#365b29" stroke-width=".9"/><path d="M0-3L-7-16M0-3L2-20M0-3L10-15" stroke="#b0c760" stroke-width=".6"/>';
+  const corn = mature => '<path d="M0 1V-35" stroke="#6d8e35" stroke-width="2"/><path d="M0-6Q-17-10-14-22Q-5-19 0-6M0-12Q16-17 15-30Q6-24 0-12M0-21Q-9-25-7-34Q0-30 0-21" fill="#789c3c" stroke="#42672e" stroke-width=".8"/>' + (mature ? '<path d="M2-13Q-2-26 6-29Q15-27 10-16Z" fill="#edc34e" stroke="#8e762d" stroke-width=".9"/><path d="M4-24L11-23M3-21L10-20M4-18L9-17M7-26L6-16" stroke="#b88931" stroke-width=".7"/><path d="M1-12Q-5-24 1-27Q2-19 6-15Q13-18 14-23Q15-12 6-10Z" fill="#547e34"/>' : '');
+  let plants = "";
+  if (stage > 0 && Object.hasOwn(crops, kind)) {
+    const shape = stage === 1 ? sprout : kind === "wheat" ? wheat(stage === 3) : kind === "carrot" ? carrot(stage === 3) : corn(stage === 3);
+    for (let row = 0; row < 3; row++) {
+      for (let col = 0; col < 4; col++) {
+        const x = 32 + col * 21 - row * 5;
+        const y = 29 + row * 16;
+        const scale = (.66 + row * .12) * (stage === 2 ? .85 : 1);
+        plants += '<g transform="translate(' + x + ' ' + y + ') scale(' + scale + ')"><ellipse cx="0" cy="1" rx="5" ry="2" fill="#382819" opacity=".45"/>' + shape + '</g>';
+      }
+    }
+  }
+  return '<svg class="field-art" data-crop="' + kind + '" data-stage="' + stage + '" viewBox="0 0 120 78" preserveAspectRatio="none" aria-hidden="true">' + soil + plants + '</svg>';
+}
+
+function plotPosition(index, visibleHeight) {
+  if (index < 9) {
+    const column = index % 3, row = Math.floor(index / 3);
+    if (window.innerWidth <= 680) return {x:18 + column * 22 + row * 2,y:visibleHeight * (.60 + row * .12)};
+    return {x:20 + column * 11 + row * 3, y:visibleHeight * (.60 + row * .12)};
+  }
+  const slot = index - 9;
+  if (window.innerWidth <= 680) {
+    if (slot === 0) return {x:87,y:visibleHeight * .91};
+    const extra = slot - 1;
+    return {x:18 + (extra % 3) * 32,y:visibleHeight + 52 + Math.floor(extra / 3) * 108};
+  }
+  if (slot < 3) return {x:66 + slot * 11, y:visibleHeight * .82};
+  const extra = slot - 3;
+  return {x:10 + (extra % 7) * 13, y:visibleHeight + 52 + Math.floor(extra / 7) * 108};
+}
+
+function renderRoads(visibleHeight, worldHeight) {
+  const roads = $("farm-roads");
+  if (!roads) return;
+  roads.setAttribute("viewBox",`0 0 1000 ${worldHeight}`);
+  const points = state.lots.flatMap((lot,slot) => {
+    if (lot?.kind !== "road") return [];
+    const point = plotPosition(slot + 9,visibleHeight);
+    return [{x:point.x * 10,y:point.y}];
+  });
+  let previous = {x:610,y:visibleHeight * .87};
+  const paths = points.map(point => {
+    const controlX = (previous.x + point.x) / 2;
+    const path = `M${previous.x} ${previous.y} Q${controlX} ${previous.y} ${point.x} ${point.y}`;
+    previous = point;
+    return path;
+  });
+  roads.innerHTML = paths.length
+    ? `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${paths.join(" ")}" stroke="#533b26" stroke-width="23"/><path d="${paths.join(" ")}" stroke="#b89a67" stroke-width="17"/><path d="${paths.join(" ")}" stroke="#dfc58c" stroke-width="2" stroke-dasharray="2 8"/></g>`
+    : "";
+}
+
+function draw() {
+  const visibleHeight = Math.max($("scene").clientHeight,540);
+  const rows = window.innerWidth <= 680
+    ? Math.ceil(state.lots.length / 3)
+    : Math.ceil(Math.max(0,state.lots.length + 1 - 3) / 7);
+  const worldHeight = visibleHeight + rows * 108;
+  $("plots").style.height = `${worldHeight}px`;
+  const world = $("roman-world");
+  if (world) {
+    world.style.height = `${worldHeight}px`;
+    world.style.setProperty("--scene-height",`${visibleHeight}px`);
+  }
+  const terrain = $("farm-landscape");
+  if (terrain) terrain.style.height = `${visibleHeight}px`;
+  const town = $("roman-town");
+  if (town) town.style.height = `${visibleHeight}px`;
+  const count = 10 + state.lots.length;
+  while ($("plots").children.length < count) addPlot($("plots").children.length);
+  while ($("plots").children.length > count) $("plots").lastElementChild.remove();
+  const now = Date.now();
+  $("points").textContent = state.points.toLocaleString(lang ? "en" : "ar");
+  const inventory = state.inventory || initial().inventory;
+  const resourceValues = [inventory.coins, inventory.wheat, inventory.grapes, inventory.olive, inventory.stone];
+  document.querySelectorAll("[data-resource]").forEach((node,index) => {
+    node.textContent = Number(resourceValues[index] || 0).toLocaleString(lang ? "en" : "ar");
+  });
+  $("harvested").textContent = state.harvested.toLocaleString(lang ? "en" : "ar");
+  $("level").textContent = 1 + Math.floor(state.harvested/5);
+  $("storage").textContent = unavailable ? tr("تعذر الحفظ أو قراءة الحفظ الحالي. لم يُستبدل الحفظ.","Local save could not be read or written. Existing data was preserved.") : "";
+  $("selection").textContent = tr(`الأداة المحددة: ${name(selected)}`,`Selected: ${name(selected)}`);
+  document.querySelectorAll("[data-item]").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.item===selected)));
+  [...$("plots").children].forEach((button,index) => {
+    const position = plotPosition(index,visibleHeight);
+    button.style.left = `${position.x}%`;
+    button.style.top = `${position.y}px`;
+    let icon="empty", title=tr("ازرع هنا","Plant here"), detail="", phase="empty";
+    const lotForPlot = state.lots[index-9];
+    const plot = index < 9 ? state.plots[index] : lotForPlot?.kind === "crop" ? lotForPlot : null;
+    if (plot) {
+      const crop = crops[plot.crop], remaining = countSeconds(now,plot.planted,crop.seconds);
+      icon = plot.crop; phase = remaining ? "growing" : "ready";
+      title = name(icon); detail = remaining ? `${remaining} ${tr("ث","s")}` : tr("جاهز للحصاد","Ready to harvest");
+    } else if (index >= 9) {
+      const slot = index-9, lot = state.lots[slot];
+      if (lot) {
+        icon = lot.kind; title = name(icon);
+        const seconds = extras[icon][4], remaining = countSeconds(now,lot.since,seconds);
+        phase = !seconds ? "empty" : remaining ? "growing" : "ready";
+        detail = !seconds ? "" : remaining ? `${remaining} ${tr("ث","s")}` : tr("جاهز للجمع","Ready to collect");
+      } else if (slot < state.lots.length) title = tr("أرض مملوكة · ازرع هنا","Owned land · plant here");
+      else {
+        icon = "locked"; phase = "locked"; title = tr("أرض إضافية","Expansion lot");
+        detail = slot === state.lots.length ? points(extras.land[2]) : tr("أرض مجاورة أولاً","Adjacent lot first");
+      }
+    }
+    const visual = plot ? fieldArt(plot.crop, fieldStage(plot, now)) : icon === "empty" ? fieldArt("empty",0) : svg(icon);
+    const markup = `${visual}<strong>${title}</strong><small>${detail}</small>`;
+    if (button.dataset.render !== markup) {button.innerHTML = markup; button.dataset.render = markup;}
+    button.dataset.phase = phase;
+    button.setAttribute("aria-label", `${tr("قطعة","Plot")} ${index+1}: ${title} ${detail}`);
+  });
+  renderRoads(visibleHeight,worldHeight);
+}
+function translate() {
+  document.documentElement.lang = lang ? "en" : "ar";
+  document.documentElement.dir = lang ? "ltr" : "rtl";
+  $("language").textContent = tr("English","العربية");
+  $("language").lang = tr("en","ar");
+  $("scene").setAttribute("aria-label",tr("أرض المزرعة","Farm field"));
+  document.querySelectorAll("[data-text]").forEach(node => node.textContent = labels[node.dataset.text][lang]);
+  $("actions").replaceChildren();
+  for (const id of [...Object.keys(crops),...Object.keys(extras)]) {
+    const button = document.createElement("button"); button.type="button"; button.dataset.item=id;
+    button.innerHTML = `${svg(id === "land" ? "locked" : id)}<span>${name(id)}<small>${points(crops[id]?.cost ?? extras[id][2])}</small></span>`;
+    button.addEventListener("click",() => {selected=id;draw();}); $("actions").append(button);
+  }
+  $("message").textContent=tr("اختر بذوراً ثم اضغط قطعة أرض فارغة.","Choose seeds, then select an empty plot.");
+  draw();
+}
+function addPlot(index) {
+  const button=document.createElement("button"); button.type="button"; button.className="plot";
+  button.dataset.tile=String(index);
+  button.addEventListener("click",() => {
+    if (index >= 9 && state.lots[index-9]?.kind === "market") {
+      showMarket();
+      market.open = true;
+      $("message").textContent=tr("السوق الروماني يعرض أسعار المحاصيل بنقاط تطوير محلية فقط.","The Roman market lists crops priced in local development points only.");
+      return;
+    }
+    transact(index);
+  });
+  $("plots").append(button);
+}
+$("language").addEventListener("click",() => {lang=1-lang;translate();});
+window.addEventListener("storage",event => {
+  if (event.key !== KEY) return;
+  try {state=loadFarm();} catch (_) {unavailable=true;}
+  draw();
+});
+translate();
+setInterval(() => {if (!document.hidden) draw();},1000);
+
+// Scenic rendering and camera are independent of farm transactions.
+const scene = $('scene');
+const world = document.createElement('div');
+world.className = 'roman-world';
+const terrain = scene.querySelector('svg');
+world.append(terrain,$('plots'));
+scene.prepend(world);
+world.id = 'roman-world';
+terrain.id = 'farm-landscape';
+const town = document.createElementNS('http://www.w3.org/2000/svg','svg');
+town.id = 'roman-town';
+town.setAttribute('viewBox','0 0 900 540');
+town.setAttribute('preserveAspectRatio','xMidYMid slice');
+town.setAttribute('aria-hidden','true');
+town.innerHTML = `
+<defs>
+  <linearGradient id="kingdomSky" x2="0" y2="1"><stop stop-color="#70b8d3"/><stop offset=".62" stop-color="#d9edda"/><stop offset="1" stop-color="#9dc4ad"/></linearGradient>
+  <linearGradient id="kingdomMountain" x2="0" y2="1"><stop stop-color="#f1eee2"/><stop offset=".48" stop-color="#879795"/><stop offset="1" stop-color="#526c5d"/></linearGradient>
+  <linearGradient id="kingdomRiver" x2="0" y2="1"><stop stop-color="#c8f1df"/><stop offset=".5" stop-color="#5eaaa7"/><stop offset="1" stop-color="#257888"/></linearGradient>
+  <pattern id="kingdomGrass" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M5 20l2-8m7 9 3-10m5 9-1-7" stroke="#73954d" stroke-width="1"/><circle cx="13" cy="7" r="1" fill="#f1df75"/></pattern>
+  <g id="romanPine"><path d="M0 18V-30" stroke="#5a462c" stroke-width="5"/><path d="M0-54-21-10H21Z" fill="#35643d"/><path d="M0-43-27 3H27Z" fill="#477d43"/><path d="M0-31-32 17H32Z" fill="#31583a"/></g>
+  <g id="romanCypress"><path d="M0 25V-48" stroke="#60462c" stroke-width="4"/><ellipse cy="-12" rx="12" ry="42" fill="#2e6541"/><ellipse cy="-16" rx="8" ry="34" fill="#3f7a48"/></g>
+</defs>
+<rect width="900" height="540" fill="url(#kingdomSky)"/>
+<circle cx="116" cy="82" r="29" fill="#fff1ad" opacity=".9"/>
+<g fill="#fff" opacity=".74"><g class="sky-bird"><path d="M0 0q8-8 16 0m-16 0q-8-8-16 0" fill="none" stroke="#fff" stroke-width="2"/></g></g>
+<path d="M0 190 70 126 123 155 190 82 244 138 304 70 375 150 430 96 492 174 548 105 608 160 674 66 744 136 811 79 900 169V250H0Z" fill="url(#kingdomMountain)" stroke="#65716d" stroke-width="2"/>
+<path d="m190 82 54 56 60-68-47 75Zm484-16-69 96 75-63 31-33Zm137 13-70 79 80-65Z" fill="#e7eee7" opacity=".85"/>
+<path d="M0 218Q180 169 350 223T900 214V540H0Z" fill="#759a59"/>
+<path d="M0 245Q170 210 330 246T900 228V540H0Z" fill="url(#kingdomGrass)" opacity=".78"/>
+<g>
+  <use href="#romanPine" x="42" y="238"/><use href="#romanPine" x="83" y="218"/><use href="#romanPine" x="146" y="225"/>
+  <use href="#romanCypress" x="220" y="236"/><use href="#romanCypress" x="239" y="226"/><use href="#romanCypress" x="258" y="232"/>
+  <use href="#romanPine" x="837" y="223"/><use href="#romanCypress" x="790" y="234"/><use href="#romanCypress" x="808" y="226"/>
+</g>
+<g transform="translate(0 45)">
+  <path d="M0 264Q85 220 170 260T340 260v74H0Z" fill="#c99e55"/>
+  <path d="M0 278Q85 238 170 276T340 276" fill="none" stroke="#8f6838" stroke-width="12" stroke-dasharray="18 8"/>
+  <path d="M0 278Q85 238 170 276T340 276" fill="none" stroke="#d7bc82" stroke-width="5" stroke-dasharray="9 11"/>
+  <g class="crop-wave" fill="#dda92e" stroke="#b57c26" stroke-width="1">
+    <path d="M22 282l8-33 8 33m18-2 8-38 9 38m18 2 8-31 8 31m18 2 7-35 9 35m20 0 8-38 8 38m18 1 8-32 9 32m20 0 8-36 9 36m18 1 8-32 9 32"/>
+  </g>
+</g>
+<g transform="translate(570 250)">
+  <path d="M0 60Q120 12 330 62v95H0Z" fill="#5f8e46"/>
+  <g fill="#4f7f39" stroke="#2d552d" stroke-width="2">
+    <path d="M35 75h80v26H35Z"/><path d="M45 75q35-45 60 0Z"/>
+    <path d="M145 67h88v28h-88Z"/><path d="M153 67q37-47 72 0Z"/>
+    <path d="M250 78h70v24h-70Z"/><path d="M258 78q27-42 54 0Z"/>
+  </g>
+  <g fill="#6e3d79"><circle cx="61" cy="80" r="5"/><circle cx="80" cy="72" r="5"/><circle cx="174" cy="71" r="6"/><circle cx="195" cy="78" r="5"/><circle cx="271" cy="83" r="5"/><circle cx="287" cy="76" r="5"/></g>
+</g>
+<g>
+  <path d="M730 252q50-12 86 13l54 91H696Z" fill="#b9b06d"/>
+  <path d="M718 252q55-25 112 5v32H718Z" fill="#8f5837"/>
+  <g fill="#e5c587" stroke="#744e32" stroke-width="2">
+    <path d="M730 285h70v52h-70Z"/><path d="M716 286l49-41 49 41Z" fill="#a84d32"/>
+  </g>
+  <path d="M755 337v-28q10-14 20 0v28" fill="#4e3827"/>
+</g>
+<g transform="translate(35 142)">
+  <path d="M0 5Q48-34 96 5v45H0Z" fill="#d2b87d" stroke="#725238" stroke-width="3"/>
+  <path d="M-8 6 48-42 104 6v9H-8Z" fill="#a84932" stroke="#725238" stroke-width="3"/>
+  <path d="M20 50V23h18v27m32 0V23h18v27" fill="#624931"/>
+  <path d="M48 50V18q9-12 18 0v32" fill="#7a4d31"/>
+</g>
+<g transform="translate(390 110)">
+  <path d="M-185 118H185v58h-370Z" fill="#e3cf96" stroke="#7a5b37" stroke-width="4"/>
+  <path d="M-200 176H200v12h-400Z" fill="#a67f4b"/>
+  <path d="M-170 118V68h340v50" fill="#d6bc84" stroke="#7a5b37" stroke-width="4"/>
+  <path d="M-180 68 0-18 180 68Z" fill="#a54d35" stroke="#67472f" stroke-width="5"/>
+  <path d="M-148 58H148v10h-296Z" fill="#eddaa7"/>
+  <g fill="#f1ddb0" stroke="#806142" stroke-width="3">
+    <path d="M-144 118V82h28v36m32 0V82h28v36m32 0V82h28v36m32 0V82h28v36m32 0V82h28v36m32 0V82h28v36"/>
+  </g>
+  <path d="M-26 176V98q26-34 52 0v78Z" fill="#5a3827" stroke="#352419" stroke-width="5"/>
+  <path d="M0 12V-72" stroke="#f3df9e" stroke-width="9"/><circle cy="-86" r="18" fill="#c59a45" stroke="#ffe19a" stroke-width="4"/>
+  <g fill="#d8a33e"><circle cx="-105" cy="44" r="8"/><circle cx="105" cy="44" r="8"/></g>
+</g>
+<g transform="translate(580 178)">
+  <ellipse cx="0" cy="84" rx="92" ry="28" fill="#b8b8a4" stroke="#806c4c" stroke-width="4"/>
+  <ellipse cx="0" cy="78" rx="65" ry="16" fill="#77bab1" stroke="#d6ead3" stroke-width="4"/>
+  <path d="M-35 78V38q35-32 70 0v40" fill="#d5c18d" stroke="#806342" stroke-width="4"/>
+  <ellipse cx="0" cy="32" rx="38" ry="9" fill="#9ad4c8" class="water-shine"/>
+  <path d="M0 31V-28" stroke="#88d2c6" stroke-width="8" class="water-shine"/>
+  <circle cy="-34" r="13" fill="#bbd6c9" stroke="#efe0b2" stroke-width="3"/>
+</g>
+<<g transform="translate(830 205)">
+  <ellipse cx="-18" cy="82" rx="82" ry="24" fill="#6d5b48" opacity=".45"/>
+  <path d="M-88 72V12q70-70 140 0v60Z" fill="#d6bc85" stroke="#806142" stroke-width="4"/>
+  <path d="M-98 12q80-82 160 0v18h-160Z" fill="#b95a3e" stroke="#806142" stroke-width="4"/>
+  <path d="M-72 72V31h144v41" fill="#e1c894" stroke="#806142" stroke-width="3"/>
+  <g fill="#694832" stroke="#f0ddb1" stroke-width="3">
+    <path d="M-64 72V43q10-14 20 0v29Z"/><path d="M-22 72V43q10-14 20 0v29Z"/><path d="M20 72V43q10-14 20 0v29Z"/><path d="M62 72V43q10-14 20 0v29Z"/>
+  </g>
+  <path d="M-92 82H92v10H-92Z" fill="#9a7b4a"/>
+</g>
+<path d="M638 375Q725 346 900 390V540H575Q606 450 638 375Z" fill="url(#kingdomRiver)"/>
+<path d="M638 390Q726 358 900 402" fill="none" stroke="#d2eee2" stroke-width="7" opacity=".8" class="water-shine"/>
+<g transform="translate(680 370)">
+  <path d="M0 0Q66-54 160-20" fill="none" stroke="#d3c2a0" stroke-width="18"/>
+  <path d="M0 0Q66-54 160-20" fill="none" stroke="#9a7b4e" stroke-width="3" stroke-dasharray="8 6"/>
+</g>
+<g transform="translate(740 208)">
+  <ellipse cx="0" cy="74" rx="94" ry="24" fill="#b6aa84" opacity=".8"/>
+  <g fill="#d4c18e" stroke="#735337" stroke-width="3"><path d="M-76 55h152v42h-152Z"/><path d="M-84 55l84-53 84 53Z" fill="#a95137"/></g>
+  <path d="M-19 97V68q19-20 38 0v29" fill="#4f3928"/>
+</g>
+<g transform="translate(120 390)">
+  <ellipse cx="0" cy="48" rx="75" ry="18" fill="#c5a86a" opacity=".7"/>
+  <g fill="#d7c18a" stroke="#765638" stroke-width="3"><path d="M-60 32h120v44h-120Z"/><path d="M-70 32 0-12l70 44Z" fill="#b45135"/></g>
+  <path d="M-12 76V46q12-15 24 0v30" fill="#5a3d27"/>
+</g>
+<g transform="translate(300 330)">
+  <ellipse cx="0" cy="10" rx="74" ry="14" fill="#556f43" opacity=".7"/>
+  <g fill="#b8b0a1" stroke="#6d5b43" stroke-width="2"><rect x="-58" y="-18" width="116" height="28" rx="4"/></g>
+  <g fill="#a58d61"><rect x="-48" y="-28" width="15" height="10"/><rect x="-24" y="-28" width="15" height="10"/><rect x="0" y="-28" width="15" height="10"/><rect x="24" y="-28" width="15" height="10"/></g>
+</g>
+<g class="animal-breathe" transform="translate(825 430)">
+  <ellipse cx="0" cy="0" rx="27" ry="18" fill="#a56d43"/><circle cx="25" cy="-8" r="11" fill="#b47a4c"/><path d="M-18 14v18m30-18v18" stroke="#6e4930" stroke-width="5"/><path d="M29-18l7-9m-4 9 11-4" stroke="#6e4930" stroke-width="3"/>
+</g>
+<g class="animal-breathe" transform="translate(210 430)">
+  <ellipse cx="0" cy="0" rx="21" ry="15" fill="#f1e1c1"/><circle cx="17" cy="-9" r="9" fill="#66584a"/><path d="M-13 12v15m24-15v15" stroke="#66584a" stroke-width="4"/>
+</g>
+<g class="worker-arm" transform="translate(492 340)">
+  <circle cy="-16" r="7" fill="#d69b75"/><path d="M-8-8v28h16V-8Z" fill="#b14f3d"/><path d="M-5 20v19m10-19v19" stroke="#69452f" stroke-width="4"/><path d="M-8-2l-22 14" stroke="#d69b75" stroke-width="4"/><path d="M8-2l18 13" stroke="#d69b75" stroke-width="4"/>
+</g>
+<g transform="translate(354 433)" class="worker-arm"><circle cy="-14" r="6" fill="#b97c58"/><path d="M-7-7v24h14V-7Z" fill="#7f9a53"/><path d="M-4 17v16m8-16v16" stroke="#60422d" stroke-width="4"/></g>
+`;
+world.append(town);
+const roads = document.createElementNS('http://www.w3.org/2000/svg','svg');
+roads.id = 'farm-roads';
+roads.setAttribute('preserveAspectRatio','none');
+roads.setAttribute('aria-hidden','true');
+world.append(roads);
+world.append($('plots'));
+
+const headerResources = document.createElement('div');
+headerResources.className = 'roman-header-resources';
+const resourceData = [
+  ['coin','🪙','coins'],['wheat','🌾','wheat'],['grapes','🍇','grapes'],
+  ['olive','🫒','olive'],['stone','🧱','stone']
+];
+headerResources.innerHTML = resourceData.map(([key,icon,label]) =>
+  `<div class="resource-card" data-resource-key="${key}"><span class="resource-icon">${icon}</span><div><strong data-resource></strong><small>${label}</small></div></div>`
+).join('');
+document.querySelector('.game-header').insertBefore(headerResources, $('language'));
+
+const dock = document.createElement('nav');
+dock.className = 'roman-dock';
+dock.setAttribute('aria-label',tr('شريط أدوات المزرعة','Roman farm toolbar'));
+dock.innerHTML = `
+  <button type="button" data-panel="quests" data-badge="1"><span>📜</span><b>${tr('مهام','Quests')}</b></button>
+  <button type="button" data-panel="build"><span>🏛️</span><b>${tr('بناء','Build')}</b></button>
+  <button type="button" data-panel="decor"><span>🌿</span><b>${tr('زينة','Decor')}</b></button>
+  <button type="button" data-panel="inventory"><span>🎒</span><b>${tr('المخزون','Inventory')}</b></button>
+  <button type="button" data-panel="market"><span>🏪</span><b>${tr('السوق','Market')}</b></button>
+  <button type="button" data-panel="heroes"><span>🛡️</span><b>${tr('الأبطال','Heroes')}</b></button>
+`;
+const panel = document.createElement('section');
+panel.className = 'roman-info-panel';
+panel.setAttribute('role','dialog');
+panel.setAttribute('aria-live','polite');
+scene.append(dock,panel);
+dock.addEventListener('click',event=>{
+  const button=event.target.closest('[data-panel]');
+  if(!button)return;
+  const kind=button.dataset.panel;
+  const titles={
+    quests:tr('المهام والمكافآت','Quests & rewards'),
+    build:tr('البناء والتطوير','Build & upgrade'),
+    decor:tr('التزيين','Decorations'),
+    inventory:tr('المخزون','Inventory'),
+    market:tr('السوق الروماني','Roman market'),
+    heroes:tr('الأبطال والقادة','Heroes & leaders')
+  };
+  panel.innerHTML=`<h3>${titles[kind]}</h3><p>${tr('هذا القسم جاهز للاستخدام بنقاط تجريبية محلية، دون ربط بأموال أو V6.','This section uses local experimental points only, with no real-money or V6 integration.')}</p><p>${tr('المهمة: زرع محصول وحصاده — مكافأة 25 نقطة.','Quest: plant and harvest one crop — reward: 25 points.')}</p>`;
+  panel.classList.toggle('open',panel.dataset.kind!==kind || !panel.classList.contains('open'));
+  panel.dataset.kind=kind;
+});
+
+const camera = document.createElement('div');
+camera.className = 'camera';
+let x=0,y=0,zoom=1,drag=null;
+function frame(){world.style.transform=`translate(${x}px,${y}px) scale(${zoom})`;}
+for (const [label,delta,hint] of [['−',-.15,'تصغير / Zoom out'],['+',.15,'تكبير / Zoom in'],['↺',0,'إعادة ضبط / Reset view']]) {
+  const button=document.createElement('button');button.type='button';button.textContent=label;button.setAttribute('aria-label',hint);
+  button.onclick=()=>{if(delta)zoom=Math.min(2,Math.max(.65,zoom+delta));else{x=0;y=0;zoom=1;}frame();};camera.append(button);
+}
+scene.append(camera);
+const market=document.createElement('details');
+market.id='market';
+market.innerHTML='<summary>السوق / Market</summary><div></div>';
+document.querySelector('aside').append(market);
+function showMarket(){
+  market.firstElementChild.textContent=tr('السوق','Market');
+  const rows=Object.keys(crops).map(id=>{
+    const p=document.createElement('p');
+    p.append(document.createTextNode(`${name(id)} · ${tr('تكلفة البذرة','Seed cost')} ${points(crops[id].cost)} · ${tr('عائد الحصاد','Harvest reward')} ${points(crops[id].reward)}`));
+    const choose=document.createElement('button');
+    choose.type='button';
+    choose.textContent=tr('اختيار البذور','Select seeds');
+    choose.addEventListener('click',()=>{
+      selected=id;
+      draw();
+      $("message").textContent=tr(`تم اختيار ${name(id)} من السوق المحلي.`,`Selected ${name(id)} from the local market.`);
+    });
+    p.append(choose);
+    return p;
+  });
+  market.lastElementChild.replaceChildren(...rows);
+}
+showMarket();$('language').addEventListener('click',showMarket);
+draw();
+scene.addEventListener('pointerdown',event=>{
+  if(event.button!==0 || event.target.closest('button'))return;
+  drag={id:event.pointerId,x:event.clientX-x,y:event.clientY-y};scene.setPointerCapture(event.pointerId);
+});
+scene.addEventListener('pointermove',event=>{
+  if(drag?.id!==event.pointerId)return;
+  x=Math.max(-scene.clientWidth,Math.min(scene.clientWidth,event.clientX-drag.x));
+  y=Math.max(-scene.clientHeight,Math.min(scene.clientHeight,event.clientY-drag.y));frame();
+});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(type,()=>drag=null);
+
+</script>
+</html>

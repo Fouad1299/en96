@@ -337,7 +337,7 @@ html[dir="rtl"] .roman-shell .scene, html[dir="rtl"] .roman-shell aside { direct
 
 /* Render a distinct soil-and-crop object within the existing hit area. */
 .roman-shell .plots > .plot:has(> .field-art) {
-  position: relative;
+  position: absolute;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -452,4 +452,123 @@ html[dir="rtl"] .roman-shell .scene, html[dir="rtl"] .roman-shell aside { direct
     height: 76px;
     min-height: 76px;
   }
+}
+
+/* Keep the map itself visible; only crops and placed objects occupy land. */
+.roman-shell .scene {
+  overflow: auto;
+  touch-action: pan-x pan-y;
+  scrollbar-color: #b18b54 #30261a;
+}
+.roman-shell .roman-world {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: 100%;
+  min-height: 100%;
+  padding: 0;
+  overflow: visible;
+  background: linear-gradient(#637949, #405737);
+  transform-origin: top center;
+}
+.roman-shell .roman-world::before { display: none; }
+.roman-shell .roman-world > svg {
+  display: block;
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  pointer-events: none;
+}
+.roman-shell #farm-landscape {
+  display: block;
+  height: var(--scene-height, 100%);
+  z-index: 0;
+}
+.roman-shell #roman-town {
+  height: var(--scene-height, 100%);
+  z-index: 1;
+}
+.roman-shell #farm-roads {
+  z-index: 2;
+  height: 100%;
+  overflow: visible;
+}
+.roman-shell .plots {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  direction: ltr;
+  z-index: 3;
+}
+.roman-shell .plots::before { display: none; }
+.roman-shell .plot {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: clamp(76px, 10%, 120px);
+  min-height: 60px;
+  height: 60px;
+  padding: 2px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #fff2d5;
+  text-shadow: 0 1px 2px #1c140c;
+  transform: translate(-50%, -50%);
+  isolation: isolate;
+  z-index: 2;
+}
+.roman-shell .plot::before { display: none; }
+.roman-shell .plot > svg.field-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  z-index: -1;
+  filter: drop-shadow(0 2px 2px #23170c66);
+  pointer-events: none;
+}
+.roman-shell .plot > strong,
+.roman-shell .plot > small:not(:empty) {
+  max-width: 100%;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: #21180fcc;
+  color: #fff2d5;
+  font-size: .67rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.roman-shell .plot > small:empty { display: none; }
+.roman-shell .plot:hover,
+.roman-shell .plot:focus-visible {
+  z-index: 3;
+  background: #d8ad5033 !important;
+  outline: 2px solid #fbe1a0;
+  outline-offset: 1px;
+}
+.roman-shell aside details p button {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  margin-top: 6px;
+  border-color: #a98246;
+  background: #4a3823;
+  color: var(--roman-cream);
+}
+@media (max-width: 680px) {
+  .roman-shell .scene { height: clamp(420px, 62vh, 650px); }
+  .roman-shell .plot { width: clamp(64px, 18%, 100px); height: 60px; min-height: 60px; }
+  .roman-shell .plot > strong,
+  .roman-shell .plot > small:not(:empty) { font-size: .62rem; }
 }

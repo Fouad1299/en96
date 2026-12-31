@@ -1,0 +1,346 @@
+:root {
+  --kingdom-gold:#c99a43;
+  --kingdom-bright:#ffe9a6;
+  --kingdom-dark:#24170e;
+  --kingdom-panel:#3b2a18;
+}
+
+html,body { width:100%; min-height:100%; }
+.roman-shell {
+  max-width:none;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  min-height:620px;
+  padding:8px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 20%,#6e5631 0,#2b2114 55%,#120d08 100%);
+}
+.game-header {
+  position:absolute;
+  z-index:20;
+  left:8px;
+  right:8px;
+  top:8px;
+  height:72px;
+  grid-template-columns:300px minmax(520px,1fr) auto;
+  margin:0;
+  padding:7px 12px;
+  border:2px solid #a77a35;
+  border-radius:10px;
+  background:
+    linear-gradient(90deg,#4b291f 0,#6c4328 18%,#332416 50%,#6c4328 82%,#4b291f 100%);
+  box-shadow:0 3px 0 #25170d,inset 0 0 0 2px #d6b15f,0 7px 18px #000a;
+  direction:ltr;
+}
+.game-brand { grid-column:1; }
+.roman-header-resources { grid-column:2; }
+#language { grid-column:3; }
+.game-brand img { width:58px;height:58px;border:2px solid #f2cf76;background:#7b4d29;border-radius:50%; }
+.game-brand .eyebrow { color:#f5d785;font-weight:800;letter-spacing:.08em; }
+.game-brand h1 { color:#fff1bc;text-shadow:0 2px #3b1f12; }
+.roman-header-resources {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(82px,1fr));
+  gap:6px;
+  direction:ltr;
+}
+.resource-card {
+  min-width:0;
+  height:54px;
+  display:grid;
+  grid-template-columns:38px 1fr;
+  align-items:center;
+  gap:4px;
+  padding:4px 7px;
+  border:1px solid #d2a956;
+  border-radius:7px;
+  background:linear-gradient(180deg,#5d4a2a,#2a2115);
+  box-shadow:inset 0 0 0 2px #1f170d,0 2px 5px #0008;
+  color:#fff0bd;
+  direction:ltr;
+}
+.resource-card .resource-icon {
+  width:34px;height:34px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffe98b,#ad791f 65%,#573512);
+  border:1px solid #f0d78a;
+  font-size:20px;
+}
+.resource-card strong { font-size:.9rem;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.resource-card small { display:block;color:#d9c18b;font-size:.62rem;margin-top:3px;text-transform:uppercase; }
+#language { min-width:54px;min-height:54px;padding:6px 8px; }
+.game-header .stats { display:none; }
+.roman-shell .layout {
+  position:absolute;
+  inset:88px 8px 78px;
+  display:block;
+  direction:ltr;
+}
+.roman-shell .scene {
+  position:absolute;
+  inset:0 54px 0 62px;
+  height:auto;
+  min-height:0;
+  border:2px solid #d1a653;
+  border-radius:10px;
+  overflow:hidden;
+  background:#87b66a;
+  box-shadow:inset 0 0 0 2px #69431f,0 8px 20px #0009;
+  touch-action:none;
+}
+.roman-shell .scene::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  box-shadow:inset 0 0 70px #2b1d0c55;
+  z-index:12;
+}
+.roman-shell .roman-world {
+  width:100%;
+  height:100%;
+  min-height:100%;
+  padding:0;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 72% 34%,#eedc9a55 0 5%,transparent 18%),
+    linear-gradient(180deg,#72b8cf 0 24%,#b4d4cf 24%,#6f9c58 40%,#6d9b4d 100%);
+  transform-origin:center center;
+}
+.roman-shell .roman-world::before { display:none; }
+.roman-shell #farm-landscape,
+.roman-shell #roman-town,
+.roman-shell #farm-roads {
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  display:block;
+  pointer-events:none;
+}
+.roman-shell #farm-landscape { z-index:0; }
+.roman-shell #roman-town { z-index:1; }
+.roman-shell #farm-roads { z-index:2; }
+.roman-shell .plots { z-index:4; }
+.roman-shell .camera {
+  top:8px;
+  left:8px;
+  z-index:30;
+  display:flex;
+  gap:5px;
+}
+.roman-shell .camera button {
+  width:44px;height:44px;
+  min-width:44px;border:2px solid #dfbd70;
+  border-radius:7px;background:linear-gradient(#704727,#351f13);
+  color:#ffe8a3;font-size:20px;
+}
+.roman-shell aside {
+  position:absolute;
+  z-index:25;
+  left:0;
+  top:0;
+  bottom:0;
+  width:54px;
+  min-width:54px;
+  padding:5px 4px;
+  display:flex;
+  align-items:center;
+  border:2px solid #9d7438;
+  border-radius:9px;
+  background:linear-gradient(90deg,#3d2817,#21160d);
+  box-shadow:inset 0 0 0 2px #181008,4px 5px 12px #0008;
+  overflow-y:auto;
+  scrollbar-width:none;
+}
+.roman-shell aside::-webkit-scrollbar { display:none; }
+.roman-shell aside h2,
+.roman-shell aside .metrics,
+.roman-shell aside #market { display:none; }
+.roman-shell .actions {
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.roman-shell .actions button {
+  width:44px;height:44px;
+  min-height:44px;padding:4px;
+  display:grid;place-items:center;
+  border:2px solid #8d6634;border-radius:50%;
+  background:radial-gradient(circle at 38% 28%,#e5bd67,#8a4e24 68%,#3d2515);
+  box-shadow:0 3px 7px #000b,inset 0 0 0 2px #5b351d;
+  overflow:hidden;
+}
+.roman-shell .actions button span { display:none; }
+.roman-shell .actions button svg { width:34px;height:34px; }
+.roman-shell .actions button[aria-pressed="true"] {
+  border-color:#fff0a8;
+  box-shadow:0 0 12px #f7cf63,inset 0 0 0 2px #8b5426;
+  transform:translateY(-1px);
+}
+.roman-shell .plot {
+  width:86px !important;
+  height:68px !important;
+  min-height:68px !important;
+  border:1px solid #d6b36d;
+  border-radius:8px;
+  background:linear-gradient(145deg,#9a7445bb,#5d4427bb) !important;
+  box-shadow:0 4px 8px #20160d88,inset 0 0 0 2px #e1c68455 !important;
+  color:#fff6cf;
+  z-index:5;
+}
+.roman-shell .plot[data-phase="locked"] {
+  background:linear-gradient(145deg,#5a6a48dd,#34402bdd) !important;
+  border-style:dashed;
+}
+.roman-shell .plot[data-phase="ready"] {
+  border-color:#ffe99a;
+  box-shadow:0 0 14px #f7c75a,inset 0 0 0 2px #fff0a1 !important;
+}
+.roman-shell .plot > svg.field-art { inset:3px;width:80px;height:58px; }
+.roman-shell .plot > strong,
+.roman-shell .plot > small:not(:empty) {
+  position:relative;
+  z-index:2;
+  max-width:82px;
+  background:#24170ecc;
+  border:1px solid #b68d46;
+  font-size:.62rem;
+  text-align:center;
+}
+.roman-shell .message {
+  position:absolute;
+  z-index:35;
+  left:50%;
+  bottom:86px;
+  width:min(520px,46vw);
+  transform:translateX(-50%);
+  margin:0;
+  min-height:34px;
+  padding:7px 14px;
+  border:1px solid #d2a657;
+  border-radius:8px;
+  background:#322516e8;
+  color:#fff2b4;
+  text-align:center;
+  box-shadow:0 4px 12px #0009;
+  pointer-events:none;
+}
+.roman-shell .note,
+.roman-shell .storage { display:none; }
+.roman-dock {
+  position:absolute;
+  z-index:30;
+  left:50%;
+  bottom:8px;
+  height:64px;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:flex-end;
+  gap:5px;
+  direction:ltr;
+  padding:5px 8px;
+  border:2px solid #a77a35;
+  border-radius:12px;
+  background:linear-gradient(180deg,#5b4227,#25180e);
+  box-shadow:0 4px 0 #1b1109,inset 0 0 0 2px #1e140c,0 7px 18px #0009;
+}
+.roman-dock button {
+  width:58px;height:54px;
+  min-height:54px;padding:4px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;border:1px solid #c59b52;border-radius:8px;
+  background:linear-gradient(180deg,#7a5530,#3c2a19);
+  color:#fbe6a7;font-size:.58rem;font-weight:800;
+  box-shadow:inset 0 0 0 2px #281a10;
+}
+.roman-dock button span { font-size:20px;line-height:1; }
+.roman-dock button[data-badge]::after {
+  content:attr(data-badge);
+  position:absolute;margin:-54px -42px 0 0;
+  min-width:18px;height:18px;border-radius:50%;
+  background:#c43f2d;border:1px solid #f0c66c;
+  color:white;font-size:.62rem;line-height:16px;text-align:center;
+}
+.roman-info-panel {
+  position:absolute;
+  z-index:40;
+  left:72px;
+  bottom:78px;
+  width:min(360px,42vw);
+  min-height:180px;
+  padding:12px;
+  border:2px solid #d1a653;
+  border-radius:10px;
+  background:linear-gradient(145deg,#4b3924eF,#21170ff2);
+  box-shadow:0 10px 25px #000b,inset 0 0 0 2px #2b1e11;
+  color:#fff1c2;
+  display:none;
+}
+.roman-info-panel.open { display:block; }
+.roman-info-panel h3 { margin:0 0 8px;border-bottom:1px solid #9d783f;padding-bottom:7px; }
+.roman-info-panel p { margin:6px 0;font-size:.82rem;line-height:1.45; }
+
+.roman-world .sky-bird { animation:glide 16s linear infinite;transform-origin:center; }
+.roman-world .water-shine { animation:water 2.4s ease-in-out infinite alternate; }
+.roman-world .worker-arm { animation:work 1.8s ease-in-out infinite alternate; transform-box:fill-box;transform-origin:center bottom; }
+.roman-world .animal-breathe { animation:breathe 2.2s ease-in-out infinite alternate; transform-box:fill-box;transform-origin:center bottom; }
+.roman-world .crop-wave { animation:cropWave 3.5s ease-in-out infinite alternate; transform-box:fill-box;transform-origin:center bottom; }
+@keyframes glide { from{transform:translateX(-220px)} to{transform:translateX(260px)} }
+@keyframes water { from{opacity:.45} to{opacity:.95} }
+@keyframes work { to{transform:rotate(14deg)} }
+@keyframes breathe { to{transform:scaleY(.96)} }
+@keyframes cropWave { to{transform:skewX(2deg)} }
+@media (prefers-reduced-motion:reduce) {
+  .roman-world * { animation:none!important; }
+}
+
+@media (max-width:900px) {
+  .game-header { grid-template-columns:210px minmax(420px,1fr) 54px;height:68px; }
+  .game-brand img{width:50px;height:50px;}
+  .resource-card { height:50px;grid-template-columns:30px 1fr;padding:3px 4px; }
+  .resource-card .resource-icon { width:28px;height:28px;font-size:16px; }
+  .roman-shell .layout { inset:82px 5px 72px; }
+  .roman-shell .scene { left:57px;right:5px; }
+  .roman-dock { height:58px; }
+  .roman-dock button { width:52px;height:48px;min-height:48px; }
+}
+@media (max-width:680px) {
+  .roman-shell { min-height:520px;padding:5px;overflow:hidden; }
+  .game-header {
+    left:5px;right:5px;top:5px;height:94px;
+    grid-template-columns:1fr 48px;
+    grid-template-rows:38px 48px;padding:5px;
+  }
+  .game-brand { grid-column:1;grid-row:1;height:38px; }
+  .game-brand img{width:34px;height:34px;}
+  .game-brand h1{font-size:.92rem;}
+  .game-brand .eyebrow{display:none;}
+  #language{grid-column:2;grid-row:1;width:44px;height:38px;min-height:38px;}
+  .roman-header-resources {
+    grid-column:1/-1;grid-row:2;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+  }
+  .resource-card { height:44px;grid-template-columns:24px 1fr;padding:2px 3px; }
+  .resource-card .resource-icon{width:22px;height:22px;font-size:13px;}
+  .resource-card strong{font-size:.68rem;}
+  .resource-card small{display:none;}
+  .roman-shell .layout { inset:104px 5px 64px; }
+  .roman-shell .scene { inset:0 0 0 48px; }
+  .roman-shell aside { width:44px;min-width:44px;padding:4px 2px; }
+  .roman-shell .actions button { width:38px;height:38px;min-height:38px; }
+  .roman-shell .actions button svg { width:29px;height:29px; }
+  .roman-shell .camera button { width:38px;height:38px;min-width:38px;font-size:17px; }
+  .roman-shell .plot { width:64px!important;height:58px!important;min-height:58px!important; }
+  .roman-shell .plot > svg.field-art { width:58px;height:50px; }
+  .roman-dock { bottom:5px;height:54px;gap:3px;padding:4px; }
+  .roman-dock button { width:48px;height:44px;min-height:44px;font-size:.52rem; }
+  .roman-dock button span{font-size:17px;}
+  .roman-info-panel { left:52px;bottom:62px;width:calc(100vw - 62px); }
+  .roman-shell .message { bottom:64px;width:75vw;font-size:.72rem; }
+}
